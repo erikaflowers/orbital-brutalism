@@ -1,0 +1,9 @@
+/* Orbital Brutalism fonts. All four are SIL Open Font License 1.1 (fonts/licenses/), so they may be
+   copied into any project or app. Figtree, Inter and Courier Prime are the Latin subset; JetBrains Mono
+   is the full set, because terminals need its box-drawing characters. */
+@font-face { font-family: 'Figtree'; src: url('figtree-var.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('inter-var.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url('courier-prime-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url('courier-prime-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('jetbrains-mono-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }

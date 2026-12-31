@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- A poster page to start from. Replace every word. Keep the structure, the classes and the aria- attributes. -->
+<html lang="en" data-ob="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longhaul, a freight planner</title>
+<meta name="description" content="Plan a route, book a berth and know the cost before you leave.">
+<script src="https://cdn.jsdelivr.net/gh/erikaflowers/orbital-brutalism@1/orbital.js"></script>
+<style>
+  body { margin: 0; }
+  .band { padding: var(--ob-section) 0; overflow-x: clip; }
+  .column { max-width: var(--ob-page); margin: 0 auto; padding: 0 24px; }
+  .band.is-first { padding: 96px 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; }
+  .stack > * + * { margin-top: 24px; }
+  .bar-line { margin: 0 0 32px; }
+  .is-orange { background: var(--ob-orange); color: var(--ob-black); }
+  .is-orange h2 { color: var(--ob-black); }
+</style>
+</head>
+<body class="ob">
+<a class="ob-skip" href="#main">Skip to the content</a>
+
+<header data-ob="dark">
+  <div class="top">
+    <a class="ob-title" href="/" style="text-decoration: none">Longhaul</a>
+    <nav aria-label="Main"><a class="ob-btn" href="/sign-in">Sign in</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band is-first" data-ob="dark">
+    <div class="column stack">
+      <h1 class="ob-hero">Know before you go</h1>
+      <p class="ob-callout">Plan a route, book a berth, and see the whole bill before you leave.</p>
+      <p><a class="ob-slab" href="/plan">Plan a route</a></p>
+    </div>
+  </section>
+
+  <!-- The bar bleeds off the left edge, so it is not inside the column. -->
+  <section class="band">
+    <h2 class="ob-bar ob-section-title bar-line">What it costs</h2>
+    <div class="column stack">
+      <p class="ob-read">One price for the ship. Berths are charged by the night, at the port's own rate.</p>
+      <ul class="ob-ledger">
+        <li class="ob-ledger-row"><div><b>Ship</b><span>Every route, every month</span></div><strong>$40</strong></li>
+        <li class="ob-ledger-row"><div><b>Berth</b><span>Per night, set by the port</span></div><strong>From $12</strong></li>
+        <li class="ob-ledger-row"><div><b>Crew</b><span>As many as you carry</span></div><strong>$0</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" data-ob="dark">
+    <div class="column stack">
+      <h2 class="ob-section-title is-go">How it goes</h2>
+      <ol class="ob-rail">
+        <li class="is-you"><b>Name the ship</b><span class="ob-system">Two minutes</span></li>
+        <li><b>Pick a port</b><span class="ob-system">We check the berths</span></li>
+        <li><b>Leave</b><span class="ob-system">The bill is already settled</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band is-orange" data-ob="light">
+    <div class="column"><h2 class="ob-section-title">The port is quiet tonight.</h2></div>
+  </section>
+</main>
+
+<footer data-ob="dark"><div class="top"><p class="ob-system">Longhaul, 2026</p><a class="ob-link" href="/contact">Contact</a></div></footer>
+</body>
+</html>

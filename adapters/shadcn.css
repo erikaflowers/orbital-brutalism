@@ -1,0 +1,19 @@
+/* Orbital Brutalism for shadcn/ui. Import after orbital.css and after your own theme block.
+ * Sets shadcn's variables from the tokens, so it follows data-ob in every theme. Do not add class="dark". */
+:root, [data-ob] {
+  --radius: 0rem;
+  --background: var(--ob-ground); --foreground: var(--ob-text);
+  --card: var(--ob-ground); --card-foreground: var(--ob-text);
+  --popover: var(--ob-ground); --popover-foreground: var(--ob-text);
+  --primary: var(--ob-ink); --primary-foreground: var(--ob-on-ink);
+  --secondary: var(--ob-ground); --secondary-foreground: var(--ob-ink);
+  --muted: var(--ob-panel); --muted-foreground: var(--ob-text-3);
+  --accent: var(--ob-ink); --accent-foreground: var(--ob-on-ink); /* hover and selected flip */
+  --destructive: var(--ob-red-ink); --destructive-foreground: var(--ob-ground);
+  --border: var(--ob-line); --input: var(--ob-edge); --ring: var(--ob-ink); /* orange alone is too faint on white */
+  --chart-1: var(--ob-ink); --chart-2: var(--ob-text-3); --chart-3: var(--ob-line); --chart-4: var(--ob-pink); --chart-5: var(--ob-green);
+  --sidebar: var(--ob-ground); --sidebar-foreground: var(--ob-text);
+  --sidebar-primary: var(--ob-ink); --sidebar-primary-foreground: var(--ob-on-ink);
+  --sidebar-accent: var(--ob-ink); --sidebar-accent-foreground: var(--ob-on-ink);
+  --sidebar-border: var(--ob-line); --sidebar-ring: var(--ob-ink);
+}

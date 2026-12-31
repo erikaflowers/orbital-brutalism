@@ -1,0 +1,25 @@
+/* Orbital Brutalism for Tailwind CSS 4. Import after tailwindcss and orbital.css.
+ * Adds the tokens as utilities (bg-ob-pink, text-ob-text-2, font-ob-display), and takes away the corners
+ * and soft shadows that the system does not have. */
+@theme inline {
+  --color-ob-black: var(--ob-black); --color-ob-white: var(--ob-white);
+  --color-ob-pink: var(--ob-pink); --color-ob-green: var(--ob-green); --color-ob-orange: var(--ob-orange); --color-ob-red: var(--ob-red); --color-ob-blue: var(--ob-blue);
+  --color-ob-pink-ink: var(--ob-pink-ink); --color-ob-green-ink: var(--ob-green-ink); --color-ob-orange-ink: var(--ob-orange-ink); --color-ob-red-ink: var(--ob-red-ink); --color-ob-blue-ink: var(--ob-blue-ink);
+  --color-ob-pink-wash: var(--ob-pink-wash); --color-ob-green-wash: var(--ob-green-wash); --color-ob-orange-wash: var(--ob-orange-wash); --color-ob-red-wash: var(--ob-red-wash); --color-ob-blue-wash: var(--ob-blue-wash);
+  --color-ob-ground: var(--ob-ground); --color-ob-panel: var(--ob-panel); --color-ob-hover: var(--ob-hover);
+  --color-ob-ink: var(--ob-ink); --color-ob-on-ink: var(--ob-on-ink);
+  --color-ob-text: var(--ob-text); --color-ob-text-2: var(--ob-text-2); --color-ob-text-3: var(--ob-text-3);
+  --color-ob-frame: var(--ob-frame); --color-ob-edge: var(--ob-edge); --color-ob-line: var(--ob-line);
+
+  --font-ob-display: var(--ob-font-display); --font-ob-body: var(--ob-font-body); --font-ob-system: var(--ob-font-system); --font-ob-code: var(--ob-font-code);
+  --shadow-ob: var(--ob-shadow); --shadow-ob-lift: var(--ob-shadow-lift);
+
+  --radius-xs: 0; --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0; --radius-2xl: 0; --radius-3xl: 0; --radius-4xl: 0;
+  --shadow-2xs: none; --shadow-xs: none; --shadow-sm: none; --shadow-md: var(--ob-shadow); --shadow-lg: var(--ob-shadow); --shadow-xl: var(--ob-shadow-lift); --shadow-2xl: var(--ob-shadow-lift);
+}
+
+/* dark: follows data-ob, on the element or on anything around it. */
+@custom-variant dark {
+  &:where([data-ob='dark'], [data-ob='dark'] *) { @slot; }
+  @media (prefers-color-scheme: dark) { &:where([data-ob='auto'], [data-ob='auto'] *) { @slot; } }
+}

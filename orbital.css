@@ -1,0 +1,561 @@
+/*! Orbital Brutalism 1.0.0 | MIT | https://erikaflowers.github.io/orbital-brutalism/ | Built by scripts/build.mjs: change the sources, not this file. */
+/* Orbital Brutalism fonts. All four are SIL Open Font License 1.1 (fonts/licenses/), so they may be
+   copied into any project or app. Figtree, Inter and Courier Prime are the Latin subset; JetBrains Mono
+   is the full set, because terminals need its box-drawing characters. */
+@font-face { font-family: 'Figtree'; src: url('fonts/figtree-var.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url('fonts/courier-prime-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url('fonts/courier-prime-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* Orbital Brutalism tokens.
+ *
+ * Plain CSS custom properties: no build step. Load fonts/fonts.css, then this file.
+ *
+ * Theme: put data-ob="light", "dark" or "auto" on <html>. No attribute means light, and auto follows the
+ * device (the rules for auto are written into orbital.css by scripts/build.mjs). The attribute
+ * also works on any element inside the page, so a black sidebar or a black band in a light page is
+ * <div data-ob="dark">. Every value is a literal color (no light-dark(), no color-mix()), so script
+ * that draws to a canvas can read it with getComputedStyle.
+ *
+ * More contrast: follows the reader's own setting (prefers-contrast: more), or put
+ * data-ob-contrast="more" on <html>. Type is in rem, so a larger browser font size makes it larger.
+ *
+ * [site] = taken from zerovector.design.   [new] = designed for this system.
+ */
+
+:root {
+  /* The two grounds and the three neons. Same in both themes. */
+  --ob-black: #000000;              /* [site] a ground, and text on every neon */
+  --ob-white: #FFFFFF;              /* [site] a ground, and titles on black */
+  --ob-pink: #FF23FC;               /* [site] You: your action, your turn, your place */
+  --ob-green: #00FF80;              /* [site] Go: working, on, progress, success */
+  --ob-orange: #FFAA00;             /* [site] The system: notices, warnings, anything the machine tells you */
+  --ob-red: #FF3B14;                /* [new] Stop: errors and destructive actions */
+  --ob-blue: #0095FF;               /* [new] Beside: off the main thread. A side question, its answer, a helper in the background */
+
+  /* Type families */
+  --ob-font-display: 'Figtree', -apple-system, 'Helvetica Neue', Arial, sans-serif;     /* [new] names: titles, buttons, labels */
+  --ob-font-body: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;          /* [site] everything you read */
+  --ob-font-system: 'Courier Prime', 'Courier New', Courier, monospace;                 /* [site] the machine talking */
+  --ob-font-code: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;          /* [new] code, diffs, terminals */
+
+  /* Poster type: fluid, for pages people visit. No maximum is over 2.5 times its minimum, so browser
+   * zoom can always double the text (WCAG 1.4.4). */
+  --ob-poster-max: clamp(5.2rem, 17vw, 13rem);      /* [site] one line, one page */
+  --ob-poster-hero: clamp(4rem, 12vw, 10rem);       /* [site] the first title on a page */
+  --ob-poster-page: clamp(3rem, 8vw, 6rem);         /* [site] page title */
+  --ob-poster-section: clamp(1.75rem, 4vw, 2.75rem);/* [site] section title */
+  --ob-poster-callout: clamp(1.25rem, 3vw, 1.75rem);/* [site] callout */
+  --ob-poster-body: 1rem;                           /* [site] reading */
+
+  /* App type: fixed, for tools people sit in. 12, 13, 14, 15, 18, 22 and 40px at the default size */
+  --ob-text-xs: 0.75rem;               /* [new] times, counts, hints. The floor */
+  --ob-text-sm: 0.8125rem;               /* [new] metadata, menus, tool rows */
+  --ob-text-md: 0.875rem;               /* [new] controls, list rows */
+  --ob-text-body: 0.9375rem;             /* [new] reading: chat, notes. 16px on a phone */
+  --ob-text-lg: 1.125rem;               /* [new] panel titles */
+  --ob-text-xl: 1.375rem;               /* [new] screen title */
+  --ob-text-figure: 2.5rem;           /* [new] one number that matters */
+
+  --ob-track-poster: -0.04em;       /* [site] 48px and up */
+  --ob-track-title: -0.03em;        /* [site] 22 to 47px */
+  --ob-track-ui: -0.01em;           /* [site] display face under 22px */
+  --ob-lead-poster: 0.95;           /* [site] line height, 48px and up */
+  --ob-lead-title: 1.1;             /* [site] line height, section titles */
+  --ob-lead-ui: 1.3;                /* [new] line height, controls */
+  --ob-lead-read: 1.6;              /* [new] line height, reading */
+
+  /* Space: multiples of 4 */
+  --ob-space-1: 4px;  --ob-space-2: 8px;  --ob-space-3: 12px; --ob-space-4: 16px; --ob-space-5: 24px;
+  --ob-space-6: 32px; --ob-space-7: 48px; --ob-space-8: 64px; --ob-space-9: 96px;
+  --ob-measure: 45rem;              /* [site] the widest a line of reading gets */
+  --ob-page: 1100px;                /* [site] the width of a page */
+  --ob-section: clamp(48px, 8vh, 80px); /* [site] above and below a section */
+
+  /* Control and row heights */
+  --ob-row-tight: 28px;             /* [new] pointer only. Never under 24 (WCAG 2.5.8) */
+  --ob-row: 36px;                   /* [new] controls and list rows. 48px on a phone or under a finger */
+  --ob-row-touch: 48px;             /* [site] anything a finger presses */
+
+  /* Shape and motion */
+  --ob-radius: 0;                   /* [site] no corners */
+  --ob-hair: 1px;                   /* [site] rows, panes, inputs */
+  --ob-rule: 2px;                   /* [site] buttons, and one framed object on a poster */
+  --ob-fast: 150ms;                 /* [site] every move */
+  --ob-ease: cubic-bezier(0.16, 1, 0.3, 1); /* [site] every move */
+}
+
+/* ── Light ─────────────────────────────────────────────────────────────────── */
+:root,
+[data-ob='light'] {
+  color-scheme: light;
+  --ob-ground: #FFFFFF;             /* [site] every page and pane */
+  --ob-panel: #F4F4F4;              /* [site] a second pane, a code block. The site uses it once */
+  --ob-hover: #EBEBEB;              /* [new] pointer over a row */
+  --ob-ink: #000000;                /* [site] titles, frames, the selected block */
+  --ob-on-ink: #FFFFFF;             /* [site] text on ink */
+  --ob-text: #000000;               /* [site] reading */
+  --ob-text-2: #333333;             /* [site] supporting text */
+  --ob-text-3: #666666;             /* [site] the lightest text allowed */
+  --ob-frame: #000000;              /* [site] buttons, menus, dialogs */
+  --ob-edge: #000000;               /* [new] pane edges and inputs */
+  --ob-line: #D4D4D4;               /* [new] between rows of a long list */
+  --ob-shadow-ink: #000000;         /* [site] the hard shadow */
+  --ob-system-ink: #000000;         /* [site] Courier, the system's voice */
+  --ob-chip: #000000;               /* [site] the block behind neon lettering */
+  --ob-code: #000000;               /* [site] the block behind code */
+  --ob-tile: #000000;               /* [new] the tile the working mark runs on */
+  --ob-tile-picked: #4A4A4A;        /* [new] the same tile on a selected row */
+  --ob-slab: #000000; --ob-on-slab: #FFFFFF; --ob-slab-shadow: #00FF80; /* [site] the poster button */
+  --ob-scrim: rgba(0, 0, 0, 0.55);  /* [new] behind a dialog */
+
+  /* A neon that has to be small text. On white the neon itself fails, so it darkens. */
+  --ob-pink-ink: #A800A5;           /* [new] pink as small text */
+  --ob-green-ink: #007A3D;          /* [new] green as small text */
+  --ob-orange-ink: #8A5A00;         /* [new] orange as small text */
+  --ob-red-ink: #C92200;            /* [new] red as small text */
+  --ob-blue-ink: #0062A8;           /* [new] blue as small text, and as an edge */
+
+  /* A neon behind running text: diff lines, a notice with a paragraph in it. Nothing else. */
+  --ob-pink-wash: #FFE8FF;          /* [new] behind running text */
+  --ob-green-wash: #DEFFEE;         /* [new] behind running text: added lines */
+  --ob-orange-wash: #FFF1D1;        /* [new] behind running text: a long notice */
+  --ob-red-wash: #FFE9E3;           /* [new] behind running text: errors, removed lines */
+  --ob-blue-wash: #E3F2FF;          /* [new] behind running text: a side question and its answer */
+}
+
+/* ── Dark ──────────────────────────────────────────────────────────────────── */
+[data-ob='dark'] {
+  color-scheme: dark;
+  --ob-ground: #000000;             /* [site] */
+  --ob-panel: #111111;              /* [site] */
+  --ob-hover: #1F1F1F;              /* [new] */
+  --ob-ink: #FFFFFF;                /* [site] */
+  --ob-on-ink: #000000;             /* [site] */
+  --ob-text: #E6E6E6;               /* [new] pure white is for titles: it glares in long reading */
+  --ob-text-2: #CCCCCC;             /* [site] */
+  --ob-text-3: #999999;             /* [site] */
+  --ob-frame: #FFFFFF;              /* [site] */
+  --ob-edge: #6E6E6E;               /* [new] white pane edges all over a screen shout */
+  --ob-line: #2E2E2E;               /* [new] */
+  --ob-shadow-ink: #FFFFFF;         /* [site] */
+  --ob-system-ink: #FFAA00;         /* [site] */
+  --ob-chip: #1F1F1F;               /* [new] black on black would lose its edge */
+  --ob-code: #111111;               /* [new] */
+  --ob-tile: #4A4A4A;               /* [new] */
+  --ob-tile-picked: #000000;        /* [new] */
+  --ob-slab: #00FF80; --ob-on-slab: #000000; --ob-slab-shadow: #FFFFFF; /* [site] */
+  --ob-scrim: rgba(0, 0, 0, 0.75);  /* [new] */
+
+  /* On black the neons are readable as they are. */
+  --ob-pink-ink: #FF23FC;           /* [site] */
+  --ob-green-ink: #00FF80;          /* [site] */
+  --ob-orange-ink: #FFAA00;         /* [site] */
+  --ob-red-ink: #FF5B3A;            /* [new] */
+  --ob-blue-ink: #0095FF;           /* [new] */
+
+  --ob-pink-wash: #2E002D;          /* [new] */
+  --ob-green-wash: #00301A;         /* [new] */
+  --ob-orange-wash: #2E1F00;        /* [new] */
+  --ob-red-wash: #360D00;           /* [new] */
+  --ob-blue-wash: #001F38;          /* [new] */
+}
+
+/* ── More contrast ─────────────────────────────────────────────────────────── */
+/* Grays go, hairlines become ink, small neon text darkens to 7 to 1. The neons themselves stay. The two
+ * blocks are the same values twice: once for the reader's system setting, once for the attribute. */
+@media (prefers-contrast: more) {
+  :root, [data-ob='light'] { --ob-text-2: #000000; --ob-text-3: #333333; --ob-line: #000000; --ob-pink-ink: #8A0088; --ob-green-ink: #00592D; --ob-orange-ink: #6B4600; --ob-red-ink: #9E1B00; --ob-blue-ink: #004A80; }
+  [data-ob='dark'] { --ob-text: #FFFFFF; --ob-text-2: #FFFFFF; --ob-text-3: #DDDDDD; --ob-line: #FFFFFF; --ob-edge: #FFFFFF; --ob-pink-ink: #FF8CFD; --ob-red-ink: #FF9A85; --ob-blue-ink: #7CC8FF; }
+}
+[data-ob-contrast='more'], [data-ob-contrast='more'] [data-ob='light'] { --ob-text-2: #000000; --ob-text-3: #333333; --ob-line: #000000; --ob-pink-ink: #8A0088; --ob-green-ink: #00592D; --ob-orange-ink: #6B4600; --ob-red-ink: #9E1B00; --ob-blue-ink: #004A80; }
+[data-ob-contrast='more'][data-ob='dark'], [data-ob-contrast='more'] [data-ob='dark'] { --ob-text: #FFFFFF; --ob-text-2: #FFFFFF; --ob-text-3: #DDDDDD; --ob-line: #FFFFFF; --ob-edge: #FFFFFF; --ob-pink-ink: #FF8CFD; --ob-green-ink: #00FF80; --ob-orange-ink: #FFAA00; --ob-red-ink: #FF9A85; --ob-blue-ink: #7CC8FF; }
+
+/* Built from the theme, so they are set again wherever the theme changes. */
+:root,
+[data-ob] {
+  --ob-shadow: 4px 4px 0 var(--ob-shadow-ink);      /* [site] */
+  --ob-shadow-lift: 6px 6px 0 var(--ob-shadow-ink); /* [site] the same object, picked up */
+}
+
+/* Phone: iOS zooms the page when a field's text is under 16px, and reading wants the size anyway. */
+@media (max-width: 760px) {
+  :root { --ob-text-body: 1rem; --ob-text-md: 0.9375rem; --ob-row: 48px; }
+}
+
+/* A finger, on any size of screen: controls and rows grow to 48px. */
+@media (pointer: coarse) {
+  :root { --ob-row: 48px; --ob-row-tight: 44px; }
+}
+
+/* ── Auto: light or dark, as the device says ───────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  [data-ob='auto'] { color-scheme: dark; --ob-ground: #000000; --ob-panel: #111111; --ob-hover: #1F1F1F; --ob-ink: #FFFFFF; --ob-on-ink: #000000; --ob-text: #E6E6E6; --ob-text-2: #CCCCCC; --ob-text-3: #999999; --ob-frame: #FFFFFF; --ob-edge: #6E6E6E; --ob-line: #2E2E2E; --ob-shadow-ink: #FFFFFF; --ob-system-ink: #FFAA00; --ob-chip: #1F1F1F; --ob-code: #111111; --ob-tile: #4A4A4A; --ob-tile-picked: #000000; --ob-slab: #00FF80; --ob-on-slab: #000000; --ob-slab-shadow: #FFFFFF; --ob-scrim: rgba(0, 0, 0, 0.75); --ob-pink-ink: #FF23FC; --ob-green-ink: #00FF80; --ob-orange-ink: #FFAA00; --ob-red-ink: #FF5B3A; --ob-blue-ink: #0095FF; --ob-pink-wash: #2E002D; --ob-green-wash: #00301A; --ob-orange-wash: #2E1F00; --ob-red-wash: #360D00; --ob-blue-wash: #001F38; }
+  [data-ob-contrast='more'][data-ob='auto'], [data-ob-contrast='more'] [data-ob='auto'] { --ob-text: #FFFFFF; --ob-text-2: #FFFFFF; --ob-text-3: #DDDDDD; --ob-line: #FFFFFF; --ob-edge: #FFFFFF; --ob-pink-ink: #FF8CFD; --ob-green-ink: #00FF80; --ob-orange-ink: #FFAA00; --ob-red-ink: #FF9A85; --ob-blue-ink: #7CC8FF; }
+}
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) { [data-ob='auto'] { --ob-text: #FFFFFF; --ob-text-2: #FFFFFF; --ob-text-3: #DDDDDD; --ob-line: #FFFFFF; --ob-edge: #FFFFFF; --ob-pink-ink: #FF8CFD; --ob-green-ink: #00FF80; --ob-orange-ink: #FFAA00; --ob-red-ink: #FF9A85; --ob-blue-ink: #7CC8FF; } }
+
+/* Orbital Brutalism components. What DESIGN.md describes, built. Every class starts with ob-, and nothing
+ * is set on bare elements, so it can be added to a page that already has styles. Colors come only from
+ * tokens.css. The keys and focus that menus, tabs, tooltips, toolbars and toasts need are in orbital.js. */
+
+/* ── Ground ────────────────────────────────────────────────────────────────── */
+.ob, [data-ob] { background: var(--ob-ground); color: var(--ob-text); }
+.ob { font-family: var(--ob-font-body); font-size: var(--ob-text-body); line-height: var(--ob-lead-read); -webkit-font-smoothing: antialiased; }
+.ob *, .ob *::before, .ob *::after { box-sizing: border-box; }
+/* hidden always hides, whatever display a part sets. */
+[class*='ob-'][hidden]:not([hidden='until-found']) { display: none !important; }
+
+/* Focus: orange as on the site, with an ink edge outside it so that it also shows on white. */
+.ob :focus-visible { outline: 2px solid var(--ob-ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ob-orange); }
+/* Things packed edge to edge would hide a ring outside them, so theirs goes inside. */
+.ob :is(.ob-row, .ob-menu button, .ob-tabs button, .ob-toolbar button, .ob-table th button, .ob-options button):focus-visible { outline: 2px solid var(--ob-orange); outline-offset: -4px; box-shadow: inset 0 0 0 2px var(--ob-black); }
+
+/* For screen readers only: words a sighted reader gets from the layout. */
+.ob-sr:not(:focus):not(:active) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The first thing Tab reaches. Off screen until it has focus. */
+.ob-skip { position: fixed; z-index: 100; left: 16px; top: 12px; padding: 12px 18px; border: 2px solid var(--ob-white); background: var(--ob-black); color: var(--ob-white); font-family: var(--ob-font-display); font-size: 1rem; font-weight: 700; text-decoration: none; transform: translateY(-200%); }
+.ob-skip:focus { transform: none; }
+
+/* ── Type ──────────────────────────────────────────────────────────────────── */
+.ob-hero, .ob-page-title, .ob-section-title, .ob-callout, .ob-title { font-family: var(--ob-font-display); font-weight: 700; color: var(--ob-ink); margin: 0; text-wrap: balance; }
+.ob-hero { font-size: var(--ob-poster-hero); line-height: var(--ob-lead-poster); letter-spacing: var(--ob-track-poster); }
+.ob-page-title { font-size: var(--ob-poster-page); line-height: var(--ob-lead-poster); letter-spacing: var(--ob-track-poster); }
+.ob-section-title { font-size: var(--ob-poster-section); line-height: var(--ob-lead-title); letter-spacing: var(--ob-track-title); }
+/* Green titles are for black bands only. */
+.ob-section-title.is-go { color: var(--ob-green-ink); }
+.ob-callout { font-size: var(--ob-poster-callout); line-height: var(--ob-lead-ui); letter-spacing: var(--ob-track-ui); }
+.ob-title { font-size: var(--ob-text-lg); line-height: var(--ob-lead-ui); letter-spacing: var(--ob-track-ui); }
+.ob-title.is-screen { font-size: var(--ob-text-xl); } /* the h1 of an app screen */
+.ob-read { max-width: var(--ob-measure); color: var(--ob-text-2); font-size: var(--ob-poster-body); line-height: 1.7; margin: 0 0 12px; }
+
+/* The system's voice: Courier, bold. Ink on white; orange or green on black. */
+.ob-system { font-family: var(--ob-font-system); font-weight: 700; line-height: 1.5; color: var(--ob-system-ink); }
+.ob-system.is-go { color: var(--ob-green-ink); }
+.ob-meta { font-family: var(--ob-font-system); font-weight: 700; font-size: var(--ob-text-xs); line-height: 1.4; color: var(--ob-text-3); }
+
+.ob-link { color: var(--ob-ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ob-link:hover { background: var(--ob-green); color: var(--ob-black); }
+
+/* ── The bar ───────────────────────────────────────────────────────────────── */
+/* A block that runs off one edge of whatever holds it. The padding is deep on the side that bleeds. */
+.ob-bar { display: inline-block; background: var(--ob-black); color: var(--ob-white); padding: .15em .35em .15em 100px; }
+.ob-bar.to-right { padding: .55em 100px .55em .85em; text-align: right; }
+.ob-bar.is-go { color: var(--ob-green); }
+.ob-bar.is-system { background: var(--ob-orange); color: var(--ob-black); }
+@media (max-width: 760px) { .ob-bar { padding-left: 20px; } .ob-bar.to-right { padding-right: 20px; } }
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+.ob-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--ob-row); padding: 0 14px; border: 1px solid var(--ob-frame); border-radius: 0; background: var(--ob-ground); color: var(--ob-ink); font-family: var(--ob-font-display); font-size: var(--ob-text-md); font-weight: 700; line-height: 1.2; letter-spacing: var(--ob-track-ui); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background var(--ob-fast) var(--ob-ease), color var(--ob-fast) var(--ob-ease); }
+@media (max-width: 760px) { .ob-btn { padding-block: 6px; white-space: normal; } } /* large text on a small screen: the label wraps */
+.ob-btn:hover { background: var(--ob-ink); color: var(--ob-on-ink); }
+.ob-btn.is-primary { background: var(--ob-ink); color: var(--ob-on-ink); }
+.ob-btn.is-primary:hover { background: var(--ob-green); color: var(--ob-black); }
+.ob-btn.is-you { background: var(--ob-pink); color: var(--ob-black); }
+.ob-btn.is-you:hover { background: var(--ob-black); color: var(--ob-pink); }
+.ob-btn.is-side { background: var(--ob-blue); color: var(--ob-black); }
+.ob-btn.is-side:hover { background: var(--ob-black); color: var(--ob-blue); }
+.ob-btn.is-stop { color: var(--ob-red-ink); border-color: var(--ob-red-ink); }
+.ob-btn.is-stop:hover { background: var(--ob-red); border-color: var(--ob-red); color: var(--ob-black); }
+.ob-btn.is-quiet { border-color: transparent; background: transparent; }
+.ob-btn.is-quiet:hover { background: var(--ob-hover); color: var(--ob-ink); }
+.ob-btn:active { transform: translateY(1px); }
+button.ob-btn:disabled { background: transparent; color: var(--ob-text-3); border: 1px dashed var(--ob-text-3); cursor: not-allowed; transform: none; }
+/* aria-disabled keeps the button in the Tab order, so its reason can be found and read. */
+.ob-btn[aria-disabled='true'], .ob-btn[aria-disabled='true']:hover { background: transparent; color: var(--ob-text-3); border: 1px dashed var(--ob-text-3); cursor: not-allowed; transform: none; }
+.ob-btn.is-icon { width: var(--ob-row); padding: 0; }
+.ob-btn.is-tight { min-height: var(--ob-row-tight); padding: 0 10px; font-size: var(--ob-text-sm); }
+
+/* The poster button: a slab with a hard shadow. It lifts under the pointer and lands when pressed. */
+.ob-slab { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 2px solid var(--ob-slab); background: var(--ob-slab); color: var(--ob-on-slab); box-shadow: 4px 4px 0 var(--ob-slab-shadow); font-family: var(--ob-font-display); font-size: 1.0625rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform var(--ob-fast) var(--ob-ease), box-shadow var(--ob-fast) var(--ob-ease); }
+.ob-slab:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ob-slab-shadow); }
+.ob-slab:active { transform: translate(4px, 4px); box-shadow: none; }
+
+/* ── Chips and notices ─────────────────────────────────────────────────────── */
+.ob-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; background: var(--ob-chip); color: var(--ob-white); font-family: var(--ob-font-display); font-size: var(--ob-text-xs); font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.ob-chip.is-you { color: var(--ob-pink); } .ob-chip.is-go { color: var(--ob-green); } .ob-chip.is-system { color: var(--ob-orange); } .ob-chip.is-side { color: var(--ob-blue); }
+.ob-chip.is-loud { color: var(--ob-black); }
+.ob-chip.is-loud.is-you { background: var(--ob-pink); } .ob-chip.is-loud.is-go { background: var(--ob-green); } .ob-chip.is-loud.is-system { background: var(--ob-orange); } .ob-chip.is-loud.is-side { background: var(--ob-blue); }
+.ob-chip.is-plain { background: transparent; color: var(--ob-text-2); box-shadow: inset 0 0 0 1px var(--ob-edge); }
+
+.ob-notice { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border: 1px solid var(--ob-frame); background: var(--ob-orange); color: var(--ob-black); font-size: var(--ob-text-md); line-height: 1.45; }
+.ob-notice.is-go { background: var(--ob-green); }
+.ob-notice.is-side { background: var(--ob-blue); }
+.ob-notice.is-long { background: var(--ob-orange-wash); color: var(--ob-text); border-color: var(--ob-orange-ink); }
+.ob-notice.is-stop { background: var(--ob-red-wash); color: var(--ob-text); border-color: var(--ob-red-ink); }
+.ob-notice b { font-family: var(--ob-font-display); }
+.ob-notice .ob-state { margin-top: 4px; }
+
+/* ── State marks ───────────────────────────────────────────────────────────── */
+/* Eight marks, each a different shape, so state reads without color. */
+.ob-state { position: relative; display: inline-block; flex: none; width: 12px; height: 12px; }
+.ob-state.is-working { background: var(--ob-tile); }
+.ob-state.is-working::before { content: ''; position: absolute; left: 0; top: 0; width: 6px; height: 6px; background: var(--ob-green); animation: ob-orbit 1.6s steps(1) infinite; }
+@keyframes ob-orbit { 0% { transform: translate(0, 0); } 25% { transform: translate(6px, 0); } 50% { transform: translate(6px, 6px); } 75% { transform: translate(0, 6px); } }
+.ob-state.is-you { background: var(--ob-pink); border: 1.5px solid var(--ob-ink); transform: rotate(45deg); }
+.ob-state.is-stop { background: var(--ob-red-ink); clip-path: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%); }
+.ob-state.is-done { background: var(--ob-ink); }
+.ob-state.is-idle { border: 2px solid var(--ob-text-3); }
+.ob-state.is-off::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--ob-text-3); }
+.ob-state.is-helper { background: var(--ob-blue-ink); clip-path: polygon(0 0, 58% 0, 58% 42%, 100% 42%, 100% 100%, 42% 100%, 42% 58%, 0 58%); } /* two blocks, one stepping out from the other */
+.ob-state.is-system { background: var(--ob-orange-ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); } /* slow or stalled: the system has something to say about it */
+:is(.ob-chip, .ob-notice) .ob-state.is-system, :is(.ob-chip, .ob-composer-to, .ob-notice.is-side, .ob-btn.is-side) .ob-state.is-helper { background: currentColor; }
+/* On a selected row the ground has flipped, so the marks flip with it. */
+:is(:is([aria-current='true'], [aria-current='page']), [aria-selected='true']) .ob-state:is(.is-done, .is-system) { background: var(--ob-on-ink); }
+:is(:is([aria-current='true'], [aria-current='page']), [aria-selected='true']) .ob-state:is(.is-idle, .is-you) { border-color: var(--ob-on-ink); }
+:is(:is([aria-current='true'], [aria-current='page']), [aria-selected='true']) .ob-state.is-off::before { background: var(--ob-on-ink); }
+:is(:is([aria-current='true'], [aria-current='page']), [aria-selected='true']) .ob-state.is-working { background: var(--ob-tile-picked); }
+.ob-chip .ob-state.is-working { background: #4A4A4A; }
+:is(:is([aria-current='true'], [aria-current='page']), [aria-selected='true']) .ob-state.is-stop { background: var(--ob-red); }
+:is(:is([aria-current='true'], [aria-current='page']), [aria-selected='true']) .ob-state.is-helper { background: var(--ob-blue); }
+
+/* ── Modes ─────────────────────────────────────────────────────────────────── */
+/* How much a tool may do before it asks. Told apart by fill, mark and word, not by a color of its own:
+ * an outline only plans, a solid block acts, and orange acts without asking. */
+.ob-mode { display: inline-flex; align-items: center; gap: 7px; min-height: 24px; padding: 2px 8px; border: 1px solid var(--ob-frame); border-radius: 0; background: var(--ob-ground); color: var(--ob-ink); font-family: var(--ob-font-display); font-size: var(--ob-text-xs); font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.ob-mode::before { flex: none; width: 11px; height: 11px; background: currentColor; }
+.ob-mode.is-plan::before { content: ''; clip-path: polygon(0 0, 100% 0, 100% 18%, 0 18%, 0 41%, 100% 41%, 100% 59%, 0 59%, 0 82%, 60% 82%, 60% 100%, 0 100%); } /* a list */
+.ob-mode.is-auto { background: var(--ob-ink); color: var(--ob-on-ink); }
+.ob-mode.is-auto::before { content: ''; clip-path: polygon(0 0, 50% 50%, 50% 0, 100% 50%, 50% 100%, 50% 50%, 0 100%); } /* fast forward */
+.ob-mode.is-shell { background: var(--ob-ink); color: var(--ob-on-ink); font-family: var(--ob-font-code); }
+.ob-mode.is-shell::before { content: '!' / ''; width: auto; height: auto; background: none; }
+.ob-mode.is-system { background: var(--ob-orange); color: var(--ob-black); }
+.ob-mode.is-system::before { content: ''; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+button.ob-mode { min-height: var(--ob-row-tight); cursor: pointer; }
+button.ob-mode:hover { background: var(--ob-ink); color: var(--ob-on-ink); }
+button.ob-mode:is(.is-auto, .is-shell):hover { background: var(--ob-ground); color: var(--ob-ink); }
+
+/* ── Frames: card, ledger, meter ───────────────────────────────────────────── */
+.ob-card { border: 2px solid var(--ob-frame); background: var(--ob-ground); color: var(--ob-text); padding: 24px; }
+.ob-card.is-up { box-shadow: var(--ob-shadow); }
+a.ob-card { display: block; text-decoration: none; transition: transform var(--ob-fast) var(--ob-ease), box-shadow var(--ob-fast) var(--ob-ease); }
+a.ob-card.is-up:hover { transform: translate(-2px, -2px); box-shadow: var(--ob-shadow-lift); }
+
+.ob-ledger { margin: 0; padding: 0; list-style: none; border: 2px solid var(--ob-frame); background: var(--ob-ground); box-shadow: var(--ob-shadow); }
+.ob-ledger-head { padding: 10px 18px; border-bottom: 1px solid var(--ob-frame); background: var(--ob-black); color: var(--ob-green); font-family: var(--ob-font-display); font-size: 0.875rem; font-weight: 700; }
+.ob-ledger-row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 14px 18px; border-top: 1px solid var(--ob-frame); }
+.ob-ledger-row:first-child, .ob-ledger-head + .ob-ledger-row { border-top: 0; }
+.ob-ledger-row b { display: block; font-family: var(--ob-font-display); font-size: 1.0625rem; color: var(--ob-ink); line-height: 1.3; }
+.ob-ledger-row span { font-size: 0.875rem; color: var(--ob-text-3); line-height: 1.5; }
+.ob-ledger-row strong { font-family: var(--ob-font-display); font-size: 1.25rem; color: var(--ob-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.ob-meter { height: 12px; border: 2px solid var(--ob-frame); background: var(--ob-ground); }
+/* The ink edge carries the value: green against white is only 1.3 to 1. */
+.ob-meter > i { display: block; height: 100%; min-width: 2px; background: var(--ob-green); border-right: 3px solid var(--ob-ink); }
+
+/* The rail: a line that keeps going, with square waypoints. */
+.ob-rail { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; padding: 32px 0 0; list-style: none; }
+.ob-rail::before { content: ''; position: absolute; left: 0; right: -100vw; top: 7px; height: 2px; background: var(--ob-ink); }
+.ob-rail li { position: relative; }
+.ob-rail li::before { content: ''; position: absolute; left: 0; top: -32px; width: 16px; height: 16px; background: var(--ob-ground); border: 2px solid var(--ob-ink); }
+.ob-rail li.is-you::before { background: var(--ob-pink); border-color: var(--ob-pink); }
+.ob-rail b { display: block; font-family: var(--ob-font-display); font-size: 1.125rem; color: var(--ob-ink); line-height: 1.3; }
+@media (max-width: 600px) {
+  .ob-rail { grid-template-columns: 1fr; padding: 0 0 0 36px; }
+  .ob-rail::before { left: 7px; right: auto; top: 0; bottom: -56px; width: 2px; height: auto; }
+  .ob-rail li::before { left: -36px; top: 4px; }
+}
+
+/* ── Fields ────────────────────────────────────────────────────────────────── */
+.ob-label { display: block; margin-bottom: 6px; font-family: var(--ob-font-display); font-size: var(--ob-text-sm); font-weight: 700; color: var(--ob-ink); }
+.ob-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } /* on a <fieldset>: it groups, and draws nothing */
+.ob-fieldset > legend { padding: 0; }
+.ob-field { width: 100%; min-height: var(--ob-row); padding: 7px 10px; border: 1px solid var(--ob-edge); border-radius: 0; background: var(--ob-ground); color: var(--ob-text); font: inherit; font-size: var(--ob-text-md); caret-color: var(--ob-pink); }
+select.ob-field { appearance: none; padding-right: 32px; text-overflow: ellipsis; /* Safari ignores the height of its own select, so we draw the arrow */
+  background-image: linear-gradient(45deg, transparent 50%, var(--ob-ink) 50%), linear-gradient(135deg, var(--ob-ink) 50%, transparent 50%);
+  background-position: right 15px center, right 10px center; background-size: 5px 5px; background-repeat: no-repeat; }
+.ob-field::placeholder { color: var(--ob-text-3); opacity: 1; }
+.ob-field[aria-invalid='true'] { border: 2px solid var(--ob-red-ink); padding: 6px 9px; }
+.ob-field:disabled { border-style: dashed; color: var(--ob-text-3); }
+.ob-help { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: var(--ob-text-xs); color: var(--ob-text-3); }
+.ob-help.is-stop { color: var(--ob-red-ink); font-weight: 600; }
+
+.ob-check { appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid var(--ob-ink); border-radius: 0; background: var(--ob-ground); cursor: pointer; }
+/* Checked is a black box with a green tick: the box flips, so the state does not rest on the green. */
+.ob-check { display: inline-grid; place-items: center; }
+.ob-check::before { content: ''; width: 12px; height: 12px; }
+.ob-check:checked, .ob-check:indeterminate { background: var(--ob-black); }
+.ob-check:checked::before { background: var(--ob-green); clip-path: polygon(8% 48%, 26% 30%, 42% 48%, 76% 10%, 94% 28%, 42% 86%); }
+.ob-check:indeterminate::before { height: 3px; background: var(--ob-green); clip-path: none; }
+.ob-switch { appearance: none; position: relative; flex: none; width: 40px; height: 22px; margin: 0; border: 2px solid var(--ob-ink); border-radius: 0; background: var(--ob-ground); cursor: pointer; }
+.ob-switch::before { content: ''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; background: var(--ob-text-3); transition: transform var(--ob-fast) var(--ob-ease); }
+.ob-switch:checked { background: var(--ob-black); }
+.ob-switch:checked::before { transform: translateX(18px); background: var(--ob-green); }
+/* The whole line is the target, words included. */
+.ob-choice { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; font-size: var(--ob-text-md); color: var(--ob-text); cursor: pointer; }
+@media (pointer: coarse) { .ob-choice { min-height: 48px; } }
+
+.ob-options { display: inline-flex; border: 1px solid var(--ob-frame); }
+.ob-options button { min-height: 32px; padding: 0 12px; border: 0; border-left: 1px solid var(--ob-frame); background: var(--ob-ground); color: var(--ob-ink); font-family: var(--ob-font-display); font-size: var(--ob-text-sm); font-weight: 700; cursor: pointer; }
+.ob-options button:first-child { border-left: 0; }
+.ob-options button:hover { background: var(--ob-hover); }
+.ob-options button[aria-pressed='true'] { background: var(--ob-ink); color: var(--ob-on-ink); }
+/* The same thing as radio buttons, for a setting inside a fieldset. The browser brings the arrow keys. */
+.ob-options label { position: relative; display: grid; place-items: center; min-height: 32px; padding: 0 12px; border-left: 1px solid var(--ob-frame); background: var(--ob-ground); color: var(--ob-ink); font-family: var(--ob-font-display); font-size: var(--ob-text-sm); font-weight: 700; cursor: pointer; }
+.ob-options label:first-child { border-left: 0; }
+.ob-options label:hover { background: var(--ob-hover); }
+.ob-options label:has(:checked) { background: var(--ob-ink); color: var(--ob-on-ink); }
+.ob-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ob-options label:has(:focus-visible) { outline: 2px solid var(--ob-orange); outline-offset: -4px; box-shadow: inset 0 0 0 2px var(--ob-black); }
+@media (pointer: coarse) { .ob-options :is(button, label) { min-height: 48px; } }
+
+/* ── Lists ─────────────────────────────────────────────────────────────────── */
+.ob-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--ob-row); padding: 6px 12px; border: 0; border-bottom: 1px solid var(--ob-line); background: transparent; color: var(--ob-text); font: inherit; font-size: var(--ob-text-md); line-height: 1.35; text-align: left; text-decoration: none; cursor: pointer; }
+.ob-row:hover { background: var(--ob-hover); }
+.ob-row > .grow { flex: 1; min-width: 0; }
+.ob-row b { display: block; font-family: var(--ob-font-display); font-weight: 700; color: var(--ob-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-row small { display: block; font-size: var(--ob-text-xs); color: var(--ob-text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-row.is-read b { font-weight: 500; }
+.ob-row:is([aria-current='true'], [aria-current='page']), .ob-row[aria-selected='true'] { background: var(--ob-ink); color: var(--ob-on-ink); border-bottom-color: var(--ob-ink); }
+.ob-row:is(:is([aria-current='true'], [aria-current='page']), [aria-selected='true']) :is(b, small, .ob-meta) { color: var(--ob-on-ink); }
+
+.ob-table { width: 100%; border-collapse: collapse; font-size: var(--ob-text-sm); }
+.ob-table th { padding: 8px 12px; border-bottom: 2px solid var(--ob-frame); text-align: left; font-family: var(--ob-font-display); font-weight: 700; color: var(--ob-ink); white-space: nowrap; }
+.ob-table tbody th { border-bottom: 1px solid var(--ob-line); vertical-align: top; white-space: normal; } /* a row's name, not a column's */
+.ob-table caption { padding: 0 0 8px; text-align: left; font-size: var(--ob-text-sm); color: var(--ob-text-3); }
+.ob-scroll { overflow-x: auto; } /* around a wide table, so the page itself never scrolls sideways */
+.ob-table td { padding: 8px 12px; border-bottom: 1px solid var(--ob-line); vertical-align: top; }
+/* A sortable column is a button inside the header. The arrow is drawn, and aria-sort says it in words. */
+.ob-table th button { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; margin: -4px -8px; padding: 4px 8px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.ob-table th button:hover { background: var(--ob-ink); color: var(--ob-on-ink); }
+.ob-table th button::after { content: ''; width: 9px; height: 9px; background: currentColor; clip-path: polygon(50% 0, 100% 40%, 0 40%, 0 60%, 100% 60%, 50% 100%, 0 60%, 0 40%); }
+.ob-table th[aria-sort='ascending'] button::after { clip-path: polygon(50% 10%, 100% 80%, 0 80%); }
+.ob-table th[aria-sort='descending'] button::after { clip-path: polygon(0 20%, 100% 20%, 50% 90%); }
+.ob-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.ob-tabs { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--ob-frame); } /* wraps rather than scrolls, so large text hides nothing */
+.ob-tabs button { min-height: 36px; padding: 0 14px; border: 0; background: transparent; color: var(--ob-text-2); font-family: var(--ob-font-display); font-size: var(--ob-text-md); font-weight: 700; white-space: nowrap; cursor: pointer; }
+.ob-tabs button:hover { background: var(--ob-hover); }
+.ob-tabs button[aria-selected='true'] { background: var(--ob-ink); color: var(--ob-on-ink); }
+
+/* ── Things that float ─────────────────────────────────────────────────────── */
+.ob-menu, .ob-dialog, .ob-toast { border: 1px solid var(--ob-frame); background: var(--ob-ground); color: var(--ob-text); box-shadow: var(--ob-shadow); }
+.ob-menu { min-width: 200px; padding: 0; }
+.ob-menu[hidden] { display: none; }
+.ob-pop { position: relative; display: inline-block; }
+.ob-pop > .ob-menu { position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); }
+.ob-menu button { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; min-height: 34px; padding: 0 12px; border: 0; background: transparent; color: var(--ob-ink); font: inherit; font-size: var(--ob-text-md); font-weight: 500; text-align: left; cursor: pointer; }
+.ob-menu button:hover, .ob-menu button:focus-visible, .ob-menu button.is-hover { background: var(--ob-ink); color: var(--ob-on-ink); }
+.ob-menu button:hover .ob-meta, .ob-menu button:focus-visible .ob-meta, .ob-menu button.is-hover .ob-meta { color: var(--ob-on-ink); }
+.ob-menu button.is-stop { color: var(--ob-red-ink); border-top: 1px solid var(--ob-frame); }
+.ob-menu button.is-stop:is(:hover, :focus-visible) { background: var(--ob-red); color: var(--ob-black); }
+@media (pointer: coarse) { .ob-menu button { min-height: 48px; } }
+dialog.ob-dialog { padding: 0; }
+dialog.ob-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.ob-dialog { max-width: 440px; border-width: 2px; box-shadow: var(--ob-shadow-lift); }
+.ob-dialog-head { padding: 16px 20px 0; }
+.ob-dialog-body { padding: 8px 20px 20px; font-size: var(--ob-text-md); color: var(--ob-text-2); }
+.ob-dialog-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--ob-line); }
+.ob-scrim { background: var(--ob-scrim); }
+.ob-toast { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; font-size: var(--ob-text-md); }
+/* Holds toasts. It is in the page, empty, before there is anything to say: that is what gets it read out. */
+.ob-toasts { position: fixed; z-index: 60; right: 24px; bottom: 24px; display: grid; gap: 12px; justify-items: end; max-width: calc(100vw - 48px); }
+.ob-tip[hidden] { display: none; }
+.ob-pop > .ob-tip { position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); white-space: nowrap; }
+.ob-pop > .ob-tip::before { content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 8px; } /* so the pointer can cross to it */
+.ob-tip { display: inline-flex; gap: 10px; padding: 5px 8px; background: var(--ob-ink); color: var(--ob-on-ink); font-size: var(--ob-text-xs); font-weight: 500; }
+.ob-kbd { padding: 1px 5px; border: 1px solid var(--ob-edge); background: var(--ob-ground); color: var(--ob-text-2); font-family: var(--ob-font-code); font-size: 0.75rem; }
+
+/* ── Disclosure ────────────────────────────────────────────────────────────── */
+/* <details> and <summary>: the browser brings the role, the state, the keys and find-in-page. */
+.ob-more { border: 1px solid var(--ob-edge); }
+.ob-more > summary { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px; font-family: var(--ob-font-display); font-size: var(--ob-text-md); font-weight: 700; color: var(--ob-ink); cursor: pointer; list-style: none; }
+.ob-more > summary::-webkit-details-marker { display: none; }
+.ob-more > summary::before { content: ''; width: 10px; height: 10px; background: currentColor; clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%); }
+.ob-more[open] > summary::before { clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); }
+.ob-more > summary:hover, .ob-more[open] > summary { background: var(--ob-ink); color: var(--ob-on-ink); }
+@media (pointer: coarse) { .ob-more > summary { min-height: 48px; } }
+
+/* ── Chat ──────────────────────────────────────────────────────────────────── */
+/* Your words sit in a frame. The agent's words are the page. The system's words are Courier. */
+.ob-chat { display: flex; flex-direction: column; gap: 18px; }
+.ob-said { max-width: 68ch; font-size: var(--ob-text-body); line-height: var(--ob-lead-read); overflow-wrap: anywhere; }
+.ob-said > :first-child { margin-top: 0; } .ob-said > .ob-sr:first-child + * { margin-top: 0; } .ob-said > :last-child { margin-bottom: 0; }
+.ob-said p { margin: .6em 0; }
+.ob-said.is-you { align-self: flex-end; max-width: min(85%, 60ch); padding: 9px 13px; border: 1px solid var(--ob-frame); }
+.ob-code { margin: 0; padding: 12px 14px; background: var(--ob-code); color: #E6E6E6; font-family: var(--ob-font-code); font-size: var(--ob-text-sm); line-height: 1.55; overflow-x: auto; }
+.ob-said code { padding: 1px 4px; background: var(--ob-hover); font-family: var(--ob-font-code); font-size: .88em; }
+.ob-tool { display: flex; align-items: center; gap: 10px; min-height: 28px; font-family: var(--ob-font-system); font-size: var(--ob-text-sm); font-weight: 700; line-height: 1.3; color: var(--ob-text-2); }
+.ob-tool .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-composer { border: 1px solid var(--ob-edge); background: var(--ob-ground); }
+.ob-composer:focus-within { border-color: var(--ob-ink); box-shadow: 0 0 0 2px var(--ob-ink); }
+.ob-composer textarea { display: block; width: 100%; min-height: 60px; padding: 10px 12px; border: 0; outline: 0; resize: none; background: transparent; color: var(--ob-text); font: inherit; font-size: var(--ob-text-body); line-height: 1.45; caret-color: var(--ob-pink); }
+.ob-composer textarea:focus-visible { outline: 0; box-shadow: none; }
+.ob-composer textarea::placeholder { color: var(--ob-text-3); opacity: 1; }
+.ob-composer > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 0 0 12px; }
+
+/* Where the words will go, when that is not the main chat: a header that is also the field's label. */
+.ob-composer > .ob-composer-to { display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding: 6px 12px; font-family: var(--ob-font-display); font-size: var(--ob-text-sm); font-weight: 700; line-height: 1.3; }
+.ob-composer.is-side { border: 2px solid var(--ob-blue-ink); background: var(--ob-blue-wash); }
+.ob-composer.is-side > .ob-composer-to { background: var(--ob-blue); color: var(--ob-black); }
+.ob-composer.is-side textarea::placeholder { color: var(--ob-text-2); }
+/* A shell command flips the whole box and types in the code face. */
+.ob-composer.is-shell { border: 2px solid var(--ob-ink); background: var(--ob-ink); }
+.ob-composer.is-shell > .ob-composer-to { border-bottom: 1px solid var(--ob-on-ink); color: var(--ob-on-ink); font-family: var(--ob-font-code); }
+.ob-composer.is-shell :is(textarea, .ob-meta) { color: var(--ob-on-ink); }
+.ob-composer.is-shell textarea { font-family: var(--ob-font-code); }
+.ob-composer.is-shell textarea::placeholder { color: var(--ob-on-ink); }
+.ob-composer.is-shell .ob-btn { background: var(--ob-ground); color: var(--ob-ink); }
+.ob-composer.is-shell .ob-btn:hover { background: var(--ob-green); color: var(--ob-black); }
+.ob-composer:is(.is-side, .is-shell):focus-within { box-shadow: 0 0 0 2px var(--ob-ground), 0 0 0 4px var(--ob-ink); }
+/* A side answer is framed off from the thread it is not part of. */
+.ob-said.is-side { padding: 10px 13px; border: 2px solid var(--ob-blue-ink); background: var(--ob-blue-wash); }
+.ob-said.is-side code { background: var(--ob-ground); }
+
+.ob-diff { margin: 0; font-family: var(--ob-font-code); font-size: var(--ob-text-xs); line-height: 1.7; border: 1px solid var(--ob-edge); overflow-x: auto; }
+.ob-diff span { display: block; padding: 0 12px; white-space: pre; }
+.ob-diff .add { background: var(--ob-green-wash); } .ob-diff .del { background: var(--ob-red-wash); }
+.ob-diff .add::before { content: '+ '; color: var(--ob-green-ink); font-weight: 700; } .ob-diff .del::before { content: '- '; color: var(--ob-red-ink); font-weight: 700; }
+
+/* ── Canvas ────────────────────────────────────────────────────────────────── */
+.ob-canvas { position: relative; overflow: hidden; background-color: var(--ob-ground); background-size: 24px 24px; background-image: conic-gradient(from 270deg at 2px 2px, var(--ob-line) 90deg, transparent 0); }
+.ob-note { position: absolute; padding: 12px; background: var(--ob-white); color: var(--ob-black); border: 1px solid var(--ob-black); font-size: 0.875rem; line-height: 1.4; }
+.ob-picked { position: absolute; border: 2px solid var(--ob-pink); pointer-events: none; }
+.ob-picked i { position: absolute; width: 9px; height: 9px; background: var(--ob-white); border: 2px solid var(--ob-black); }
+.ob-picked i:nth-child(1) { left: -6px; top: -6px; } .ob-picked i:nth-child(2) { right: -6px; top: -6px; }
+.ob-picked i:nth-child(3) { left: -6px; bottom: -6px; } .ob-picked i:nth-child(4) { right: -6px; bottom: -6px; }
+.ob-toolbar { display: flex; border: 1px solid var(--ob-frame); background: var(--ob-ground); box-shadow: var(--ob-shadow); }
+.ob-toolbar.is-tall { flex-direction: column; }
+.ob-toolbar button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: var(--ob-ink); cursor: pointer; }
+.ob-toolbar button:hover { background: var(--ob-hover); }
+.ob-toolbar button[aria-pressed='true'] { background: var(--ob-ink); color: var(--ob-on-ink); }
+.ob-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+
+/* ── Motion ────────────────────────────────────────────────────────────────── */
+/* Still, by the reader's system setting, or with data-ob-motion="still" on any element. Nothing is lost:
+ * every state has its own shape, and a lifted slab still has its shadow. */
+@media (prefers-reduced-motion: reduce) { .ob *, .ob *::before { transition: none !important; animation: none !important; } }
+[data-ob-motion='still'] *, [data-ob-motion='still'] *::before { transition: none !important; animation: none !important; }
+
+/* ── Forced colors (Windows contrast themes) ───────────────────────────────── */
+/* The browser swaps every color for the reader's own and drops shadows. Whatever we said with a fill or a
+ * shadow is said again here, in their colors. */
+@media (forced-colors: active) {
+  .ob-state, .ob-state::before, .ob-check, .ob-check::before, .ob-switch, .ob-switch::before, .ob-meter > i, .ob-more > summary::before { forced-color-adjust: none; }
+  .ob-state:is(.is-stop, .is-done, .is-helper, .is-system) { background: CanvasText !important; }
+  .ob-mode::before { forced-color-adjust: none; background: CanvasText; }
+  .ob-mode.is-shell::before { color: CanvasText; background: none; }
+  .ob-mode:is(.is-auto, .is-shell, .is-system), .ob-composer:is(.is-side, .is-shell) { border-width: 3px; }
+  .ob-composer > .ob-composer-to { border-bottom: 1px solid CanvasText; }
+  .ob-composer:has(textarea:focus) { outline: 3px solid Highlight; outline-offset: 2px; } /* the frame's shadow is gone here */
+  .ob-state.is-working { background: Canvas !important; outline: 1px solid CanvasText; }
+  .ob-state.is-working::before { background: Highlight; }
+  .ob-state.is-you { background: Highlight; border-color: CanvasText; }
+  .ob-state.is-idle { border-color: CanvasText; }
+  .ob-state.is-off::before { background: CanvasText !important; }
+  .ob-chip, .ob-tip, .ob-bar, .ob-ledger-head, .ob-skip { border: 1px solid CanvasText; }
+  .ob-btn.is-primary, .ob-btn.is-you { border-width: 3px; }
+  .ob-btn:is(:disabled, [aria-disabled='true']) { color: GrayText; border-color: GrayText; }
+  .ob-check, .ob-switch { border-color: ButtonText; background: ButtonFace; }
+  .ob-check:is(:checked, :indeterminate), .ob-switch:checked { border-color: Highlight; background: Highlight; }
+  .ob-check:is(:checked, :indeterminate)::before, .ob-switch:checked::before { background: HighlightText; }
+  .ob-switch::before { background: ButtonText; }
+  select.ob-field { appearance: auto; background-image: none; }
+  .ob-meter > i { background: Highlight; border-right-color: CanvasText; }
+  .ob-row:is(:is([aria-current='true'], [aria-current='page']), [aria-selected='true']), .ob-options button[aria-pressed='true'], .ob-options label:has(:checked), .ob-tabs button[aria-selected='true'], .ob-toolbar button[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .ob-row:is(:is([aria-current='true'], [aria-current='page']), [aria-selected='true']) :is(b, small, .ob-meta) { color: HighlightText; }
+  .ob :focus-visible, .ob-options label:has(:focus-visible) { outline-color: Highlight !important; }
+  :is([aria-selected='true'], [aria-pressed='true'], :is([aria-current='true'], [aria-current='page']), label:has(:checked)):focus-visible, .ob-options label:has(:checked:focus-visible) { outline-color: HighlightText !important; }
+}

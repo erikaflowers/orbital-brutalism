@@ -1,0 +1,180 @@
+/* Orbital Brutalism tokens.
+ *
+ * Plain CSS custom properties: no build step. Load fonts/fonts.css, then this file.
+ *
+ * Theme: put data-ob="light", "dark" or "auto" on <html>. No attribute means light, and auto follows the
+ * device (the rules for auto are written into orbital.css by scripts/build.mjs). The attribute
+ * also works on any element inside the page, so a black sidebar or a black band in a light page is
+ * <div data-ob="dark">. Every value is a literal color (no light-dark(), no color-mix()), so script
+ * that draws to a canvas can read it with getComputedStyle.
+ *
+ * More contrast: follows the reader's own setting (prefers-contrast: more), or put
+ * data-ob-contrast="more" on <html>. Type is in rem, so a larger browser font size makes it larger.
+ *
+ * [site] = taken from zerovector.design.   [new] = designed for this system.
+ */
+
+:root {
+  /* The two grounds and the three neons. Same in both themes. */
+  --ob-black: #000000;              /* [site] a ground, and text on every neon */
+  --ob-white: #FFFFFF;              /* [site] a ground, and titles on black */
+  --ob-pink: #FF23FC;               /* [site] You: your action, your turn, your place */
+  --ob-green: #00FF80;              /* [site] Go: working, on, progress, success */
+  --ob-orange: #FFAA00;             /* [site] The system: notices, warnings, anything the machine tells you */
+  --ob-red: #FF3B14;                /* [new] Stop: errors and destructive actions */
+  --ob-blue: #0095FF;               /* [new] Beside: off the main thread. A side question, its answer, a helper in the background */
+
+  /* Type families */
+  --ob-font-display: 'Figtree', -apple-system, 'Helvetica Neue', Arial, sans-serif;     /* [new] names: titles, buttons, labels */
+  --ob-font-body: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;          /* [site] everything you read */
+  --ob-font-system: 'Courier Prime', 'Courier New', Courier, monospace;                 /* [site] the machine talking */
+  --ob-font-code: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;          /* [new] code, diffs, terminals */
+
+  /* Poster type: fluid, for pages people visit. No maximum is over 2.5 times its minimum, so browser
+   * zoom can always double the text (WCAG 1.4.4). */
+  --ob-poster-max: clamp(5.2rem, 17vw, 13rem);      /* [site] one line, one page */
+  --ob-poster-hero: clamp(4rem, 12vw, 10rem);       /* [site] the first title on a page */
+  --ob-poster-page: clamp(3rem, 8vw, 6rem);         /* [site] page title */
+  --ob-poster-section: clamp(1.75rem, 4vw, 2.75rem);/* [site] section title */
+  --ob-poster-callout: clamp(1.25rem, 3vw, 1.75rem);/* [site] callout */
+  --ob-poster-body: 1rem;                           /* [site] reading */
+
+  /* App type: fixed, for tools people sit in. 12, 13, 14, 15, 18, 22 and 40px at the default size */
+  --ob-text-xs: 0.75rem;               /* [new] times, counts, hints. The floor */
+  --ob-text-sm: 0.8125rem;               /* [new] metadata, menus, tool rows */
+  --ob-text-md: 0.875rem;               /* [new] controls, list rows */
+  --ob-text-body: 0.9375rem;             /* [new] reading: chat, notes. 16px on a phone */
+  --ob-text-lg: 1.125rem;               /* [new] panel titles */
+  --ob-text-xl: 1.375rem;               /* [new] screen title */
+  --ob-text-figure: 2.5rem;           /* [new] one number that matters */
+
+  --ob-track-poster: -0.04em;       /* [site] 48px and up */
+  --ob-track-title: -0.03em;        /* [site] 22 to 47px */
+  --ob-track-ui: -0.01em;           /* [site] display face under 22px */
+  --ob-lead-poster: 0.95;           /* [site] line height, 48px and up */
+  --ob-lead-title: 1.1;             /* [site] line height, section titles */
+  --ob-lead-ui: 1.3;                /* [new] line height, controls */
+  --ob-lead-read: 1.6;              /* [new] line height, reading */
+
+  /* Space: multiples of 4 */
+  --ob-space-1: 4px;  --ob-space-2: 8px;  --ob-space-3: 12px; --ob-space-4: 16px; --ob-space-5: 24px;
+  --ob-space-6: 32px; --ob-space-7: 48px; --ob-space-8: 64px; --ob-space-9: 96px;
+  --ob-measure: 45rem;              /* [site] the widest a line of reading gets */
+  --ob-page: 1100px;                /* [site] the width of a page */
+  --ob-section: clamp(48px, 8vh, 80px); /* [site] above and below a section */
+
+  /* Control and row heights */
+  --ob-row-tight: 28px;             /* [new] pointer only. Never under 24 (WCAG 2.5.8) */
+  --ob-row: 36px;                   /* [new] controls and list rows. 48px on a phone or under a finger */
+  --ob-row-touch: 48px;             /* [site] anything a finger presses */
+
+  /* Shape and motion */
+  --ob-radius: 0;                   /* [site] no corners */
+  --ob-hair: 1px;                   /* [site] rows, panes, inputs */
+  --ob-rule: 2px;                   /* [site] buttons, and one framed object on a poster */
+  --ob-fast: 150ms;                 /* [site] every move */
+  --ob-ease: cubic-bezier(0.16, 1, 0.3, 1); /* [site] every move */
+}
+
+/* ── Light ─────────────────────────────────────────────────────────────────── */
+:root,
+[data-ob='light'] {
+  color-scheme: light;
+  --ob-ground: #FFFFFF;             /* [site] every page and pane */
+  --ob-panel: #F4F4F4;              /* [site] a second pane, a code block. The site uses it once */
+  --ob-hover: #EBEBEB;              /* [new] pointer over a row */
+  --ob-ink: #000000;                /* [site] titles, frames, the selected block */
+  --ob-on-ink: #FFFFFF;             /* [site] text on ink */
+  --ob-text: #000000;               /* [site] reading */
+  --ob-text-2: #333333;             /* [site] supporting text */
+  --ob-text-3: #666666;             /* [site] the lightest text allowed */
+  --ob-frame: #000000;              /* [site] buttons, menus, dialogs */
+  --ob-edge: #000000;               /* [new] pane edges and inputs */
+  --ob-line: #D4D4D4;               /* [new] between rows of a long list */
+  --ob-shadow-ink: #000000;         /* [site] the hard shadow */
+  --ob-system-ink: #000000;         /* [site] Courier, the system's voice */
+  --ob-chip: #000000;               /* [site] the block behind neon lettering */
+  --ob-code: #000000;               /* [site] the block behind code */
+  --ob-tile: #000000;               /* [new] the tile the working mark runs on */
+  --ob-tile-picked: #4A4A4A;        /* [new] the same tile on a selected row */
+  --ob-slab: #000000; --ob-on-slab: #FFFFFF; --ob-slab-shadow: #00FF80; /* [site] the poster button */
+  --ob-scrim: rgba(0, 0, 0, 0.55);  /* [new] behind a dialog */
+
+  /* A neon that has to be small text. On white the neon itself fails, so it darkens. */
+  --ob-pink-ink: #A800A5;           /* [new] pink as small text */
+  --ob-green-ink: #007A3D;          /* [new] green as small text */
+  --ob-orange-ink: #8A5A00;         /* [new] orange as small text */
+  --ob-red-ink: #C92200;            /* [new] red as small text */
+  --ob-blue-ink: #0062A8;           /* [new] blue as small text, and as an edge */
+
+  /* A neon behind running text: diff lines, a notice with a paragraph in it. Nothing else. */
+  --ob-pink-wash: #FFE8FF;          /* [new] behind running text */
+  --ob-green-wash: #DEFFEE;         /* [new] behind running text: added lines */
+  --ob-orange-wash: #FFF1D1;        /* [new] behind running text: a long notice */
+  --ob-red-wash: #FFE9E3;           /* [new] behind running text: errors, removed lines */
+  --ob-blue-wash: #E3F2FF;          /* [new] behind running text: a side question and its answer */
+}
+
+/* ── Dark ──────────────────────────────────────────────────────────────────── */
+[data-ob='dark'] {
+  color-scheme: dark;
+  --ob-ground: #000000;             /* [site] */
+  --ob-panel: #111111;              /* [site] */
+  --ob-hover: #1F1F1F;              /* [new] */
+  --ob-ink: #FFFFFF;                /* [site] */
+  --ob-on-ink: #000000;             /* [site] */
+  --ob-text: #E6E6E6;               /* [new] pure white is for titles: it glares in long reading */
+  --ob-text-2: #CCCCCC;             /* [site] */
+  --ob-text-3: #999999;             /* [site] */
+  --ob-frame: #FFFFFF;              /* [site] */
+  --ob-edge: #6E6E6E;               /* [new] white pane edges all over a screen shout */
+  --ob-line: #2E2E2E;               /* [new] */
+  --ob-shadow-ink: #FFFFFF;         /* [site] */
+  --ob-system-ink: #FFAA00;         /* [site] */
+  --ob-chip: #1F1F1F;               /* [new] black on black would lose its edge */
+  --ob-code: #111111;               /* [new] */
+  --ob-tile: #4A4A4A;               /* [new] */
+  --ob-tile-picked: #000000;        /* [new] */
+  --ob-slab: #00FF80; --ob-on-slab: #000000; --ob-slab-shadow: #FFFFFF; /* [site] */
+  --ob-scrim: rgba(0, 0, 0, 0.75);  /* [new] */
+
+  /* On black the neons are readable as they are. */
+  --ob-pink-ink: #FF23FC;           /* [site] */
+  --ob-green-ink: #00FF80;          /* [site] */
+  --ob-orange-ink: #FFAA00;         /* [site] */
+  --ob-red-ink: #FF5B3A;            /* [new] */
+  --ob-blue-ink: #0095FF;           /* [new] */
+
+  --ob-pink-wash: #2E002D;          /* [new] */
+  --ob-green-wash: #00301A;         /* [new] */
+  --ob-orange-wash: #2E1F00;        /* [new] */
+  --ob-red-wash: #360D00;           /* [new] */
+  --ob-blue-wash: #001F38;          /* [new] */
+}
+
+/* ── More contrast ─────────────────────────────────────────────────────────── */
+/* Grays go, hairlines become ink, small neon text darkens to 7 to 1. The neons themselves stay. The two
+ * blocks are the same values twice: once for the reader's system setting, once for the attribute. */
+@media (prefers-contrast: more) {
+  :root, [data-ob='light'] { --ob-text-2: #000000; --ob-text-3: #333333; --ob-line: #000000; --ob-pink-ink: #8A0088; --ob-green-ink: #00592D; --ob-orange-ink: #6B4600; --ob-red-ink: #9E1B00; --ob-blue-ink: #004A80; }
+  [data-ob='dark'] { --ob-text: #FFFFFF; --ob-text-2: #FFFFFF; --ob-text-3: #DDDDDD; --ob-line: #FFFFFF; --ob-edge: #FFFFFF; --ob-pink-ink: #FF8CFD; --ob-red-ink: #FF9A85; --ob-blue-ink: #7CC8FF; }
+}
+[data-ob-contrast='more'], [data-ob-contrast='more'] [data-ob='light'] { --ob-text-2: #000000; --ob-text-3: #333333; --ob-line: #000000; --ob-pink-ink: #8A0088; --ob-green-ink: #00592D; --ob-orange-ink: #6B4600; --ob-red-ink: #9E1B00; --ob-blue-ink: #004A80; }
+[data-ob-contrast='more'][data-ob='dark'], [data-ob-contrast='more'] [data-ob='dark'] { --ob-text: #FFFFFF; --ob-text-2: #FFFFFF; --ob-text-3: #DDDDDD; --ob-line: #FFFFFF; --ob-edge: #FFFFFF; --ob-pink-ink: #FF8CFD; --ob-green-ink: #00FF80; --ob-orange-ink: #FFAA00; --ob-red-ink: #FF9A85; --ob-blue-ink: #7CC8FF; }
+
+/* Built from the theme, so they are set again wherever the theme changes. */
+:root,
+[data-ob] {
+  --ob-shadow: 4px 4px 0 var(--ob-shadow-ink);      /* [site] */
+  --ob-shadow-lift: 6px 6px 0 var(--ob-shadow-ink); /* [site] the same object, picked up */
+}
+
+/* Phone: iOS zooms the page when a field's text is under 16px, and reading wants the size anyway. */
+@media (max-width: 760px) {
+  :root { --ob-text-body: 1rem; --ob-text-md: 0.9375rem; --ob-row: 48px; }
+}
+
+/* A finger, on any size of screen: controls and rows grow to 48px. */
+@media (pointer: coarse) {
+  :root { --ob-row: 48px; --ob-row-tight: 44px; }
+}

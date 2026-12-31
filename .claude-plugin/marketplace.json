@@ -1,0 +1,8 @@
+{
+  "name": "orbital-brutalism",
+  "description": "The Orbital Brutalism design system, as a skill",
+  "owner": { "name": "Allison Flowers" },
+  "plugins": [
+    { "name": "orbital-brutalism", "source": "./", "description": "Teaches Claude to build UI with the Orbital Brutalism design system, and to check its own work." }
+  ]
+}

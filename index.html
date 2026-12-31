@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en" data-ob="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbital Brutalism, the Zero Vector design system</title>
+<meta name="description" content="A design system in black, white and three neons, with the accessibility built in and on show: live contrast, keyboard maps, and what a screen reader is given for every part.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Orbital Brutalism, a design system">
+<meta property="og:description" content="Black, white and three neons that each have a job. Turn on X-ray to see the half you cannot see.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://erikaflowers.github.io/orbital-brutalism/">
+<meta property="og:image" content="https://erikaflowers.github.io/orbital-brutalism/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orbital Brutalism, in heavy white and green type on black">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="orbital.css">
+<link rel="alternate" type="text/markdown" title="For agents" href="llms.txt">
+<link rel="stylesheet" href="specimen.css">
+<script>/* Before the first paint, so the page never flashes the wrong ground. */
+(() => { let t; try { t = localStorage.getItem('ob-theme'); } catch {} const q = new URLSearchParams(location.search).get('theme'); t = /^(light|dark)$/.test(q) ? q : t; document.documentElement.dataset.ob = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.classList.add('js'); })();</script>
+<script src="specimen.js" defer></script>
+<script src="orbital.js" defer></script>
+</head>
+<body class="ob">
+<a class="ob-skip" href="#about">Skip to the content</a>
+<a class="ob-skip" href="#parts">Skip to the parts</a>
+
+<svg class="defs" aria-hidden="true" width="0" height="0"><defs>
+  <filter id="protan"><feColorMatrix values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+  <filter id="deutan"><feColorMatrix values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+  <filter id="tritan"><feColorMatrix values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+  <filter id="gray"><feColorMatrix values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter>
+</defs></svg>
+
+<header class="bar" data-ob="dark">
+  <a class="brand" href="#top">Orbital Brutalism</a>
+  <div class="bar-tools">
+    <button class="ob-btn" type="button" id="xray" aria-pressed="false">X-ray</button>
+    <button class="ob-btn" type="button" id="display" aria-expanded="false" aria-controls="display-panel">Display</button>
+  </div>
+  <div class="panel" id="display-panel" role="group" aria-labelledby="display" hidden>
+    <fieldset class="ob-fieldset bare"><legend class="ob-label">Theme</legend><div class="ob-options"><label><input type="radio" name="theme" value="system" checked>System</label><label><input type="radio" name="theme" value="light">Light</label><label><input type="radio" name="theme" value="dark">Dark</label></div></fieldset>
+    <fieldset class="ob-fieldset bare"><legend class="ob-label">Contrast</legend><div class="ob-options"><label><input type="radio" name="contrast" value="system" checked>System</label><label><input type="radio" name="contrast" value="more">More</label></div></fieldset>
+    <fieldset class="ob-fieldset bare"><legend class="ob-label">Motion</legend><div class="ob-options"><label><input type="radio" name="motion" value="system" checked>System</label><label><input type="radio" name="motion" value="still">Still</label></div></fieldset>
+    <fieldset class="ob-fieldset bare"><legend class="ob-label">Text size</legend><div class="ob-options"><label><input type="radio" name="text" value="100" checked>100%</label><label><input type="radio" name="text" value="150">150%</label><label><input type="radio" name="text" value="200">200%</label></div></fieldset>
+    <fieldset class="ob-fieldset bare"><legend class="ob-label">Color vision</legend><div class="ob-options"><label><input type="radio" name="sight" value="off" checked>Full</label><label><input type="radio" name="sight" value="protan">Protanopia</label><label><input type="radio" name="sight" value="deutan">Deuteranopia</label><label><input type="radio" name="sight" value="tritan">Tritanopia</label><label><input type="radio" name="sight" value="gray">Grayscale</label></div></fieldset>
+    <button class="ob-btn" type="button" id="reset">Reset</button>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+<div class="hero" data-ob="dark">
+  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Orbital <span>Brutalism</span></h1>
+        <p>Black, white and three neons that each have a job. Loud on a poster, quiet in a tool, and built so that nobody needs to see it to use it.</p>
+      </div>
+      <div class="ob-ledger" data-ob="light">
+        <h2 class="ob-ledger-head">Flight manifest</h2>
+        <dl>
+        <div class="ob-ledger-row"><dt>Version</dt><dd>1.0.0</dd></div>
+        <div class="ob-ledger-row"><dt>Built to</dt><dd>WCAG 2.2 AA</dd></div>
+        <div class="ob-ledger-row"><dt>Dependencies</dt><dd>None</dd></div>
+        <div class="ob-ledger-row"><dt>Corners</dt><dd>None</dd></div>
+        </dl>
+      </div>
+    </div>
+    <ul class="ob-rail">
+      <li><b>Zero Vector</b><span class="ob-system is-go">Where it came from</span></li>
+      <li class="is-you"><b>This page</b><span class="ob-system is-go">You are here</span></li>
+      <li><b>The tools</b><span class="ob-system is-go">Next</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="wrap layout">
+<nav class="side" aria-label="On this page"><details open><summary>On this page</summary><ul><li><a href="#about">What it is</a></li><li><a href="#access">Accessibility</a></li><li><a href="#color">Color</a></li><li><a href="#type">Type</a></li><li><a href="#shape">Shape and motion</a></li><li><a href="#parts">Parts</a><ul><li><a href="#button">Button</a></li><li><a href="#choice">Checkbox, switch and options</a></li><li><a href="#field">Text field</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#menu">Menu</a></li><li><a href="#dialog">Dialog</a></li><li><a href="#toast">Toast and notice</a></li><li><a href="#tooltip">Tooltip</a></li><li><a href="#status">State marks and chips</a></li><li><a href="#message">Message box and modes</a></li><li><a href="#meter">Meter</a></li><li><a href="#disclosure">Disclosure</a></li><li><a href="#table">Table</a></li></ul></li><li><a href="#apps">In use</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#checks">Checks</a></li><li><a href="#start">Get started</a></li></ul></details></nav>
+<div class="content">
+
+<section id="about">
+  <h2 class="ob-section-title">What it is</h2>
+  <p class="ob-read lede">Orbital Brutalism is the design system of <a href="https://zerovector.design">Zero Vector</a>. It began as the look of a website and grew into a system for tools as well. This page is made of it: every part below is the working part, loaded from the same files a product would use.</p>
+  <h3 class="ob-title">Five rules that make it recognizable</h3>
+  <ul class="rules">
+    <li><b>Two grounds.</b> A surface is white or black. Changing section means cutting from one to the other.</li>
+    <li><b>A neon is a word.</b> Pink is you, green is go, orange is the system, red is stop. Never pick one because it looks good there.</li>
+    <li><b>The bar bleeds.</b> The signature shape is a solid block with type in it that runs off one edge of its container.</li>
+    <li><b>Things flip or lift.</b> Small controls swap ground and ink. Slabs rise off a hard shadow. Nothing fades, glows or bounces.</li>
+    <li><b>Three voices.</b> Figtree names things, Inter explains them, Courier is the machine talking.</li>
+  </ul>
+  <h3 class="ob-title">Two volumes</h3>
+  <p class="ob-read">Decide which one you are designing before anything else.</p>
+  <div class="ob-scroll tablewrap" tabindex="0" role="region" aria-labelledby="cap-volumes"><table class="ob-table "><caption id="cap-volumes">Poster and app compared</caption><thead><tr><td></td><th scope="col">Poster</th><th scope="col">App</th></tr></thead><tbody><tr><th scope="row">For</th><td>A page someone visits</td><td>A tool someone sits in all day</td></tr><tr><th scope="row">Loudest thing</th><td>One title, up to 208px</td><td>The one item that needs you</td></tr><tr><th scope="row">Neon</th><td>Whole bands and blocks</td><td>Small marks, and one loud chip or button</td></tr><tr><th scope="row">Hard shadow</th><td>On framed objects</td><td>Only on things that float</td></tr><tr><th scope="row">Between items</th><td>Black rules, big gaps</td><td>Hairlines, tight rows</td></tr></tbody></table></div>
+  <p class="legend">Labels on this page say where a part came from: <span class="ob-chip is-go">From the site</span> or designed <span class="ob-chip is-you">New</span> for this system.</p>
+</section>
+
+<section id="access">
+  <div class="band" data-ob="dark">
+  <h2 class="ob-section-title">Half of it is invisible</h2>
+  <p class="ob-read lede">A brutalist system shows its structure. So this one shows the structure most design systems keep out of sight: the names, roles, order and states that a screen reader, a switch or a voice command works from.</p>
+  <div class="slab-line"><button class="ob-slab" type="button" data-xray>Turn on X-ray</button><p>It draws landmarks, headings, and every control in Tab order with the name it is given. If you use a screen reader you already have all of this, and X-ray adds nothing.</p></div>
+  </div>
+
+  <div class="two">
+    <div><h3 class="ob-title">What you can see</h3><ul class="tidy">
+      <li>Text at 4.5 to 1 or better in both themes, and 7 to 1 for reading text</li>
+      <li>A focus ring in two colors, so one of them shows on any ground</li>
+      <li>State by shape and word before color</li>
+      <li>Targets of 24px at the very least, and 48px under a finger</li>
+      <li>Type that follows your browser&rsquo;s text size</li>
+      <li>One column at 320px wide, with nothing cut off</li>
+    </ul></div>
+    <div><h3 class="ob-title">What you cannot</h3><ul class="tidy">
+      <li>A name, a role and a state on every control</li>
+      <li>Real headings and landmarks, in order</li>
+      <li>One quiet live region, there before it is needed</li>
+      <li>Focus that comes back when a menu or dialog closes</li>
+      <li>Decoration kept out of the reading</li>
+      <li>Your system settings: contrast, motion, theme, Windows contrast themes</li>
+    </ul></div>
+  </div>
+
+  <h3 class="ob-title">What accessibility changed</h3>
+  <p class="ob-read">Version 0.1 looked finished. Then we tested it. These are the faults we found in our own work, and what we did about them.</p>
+  <div class="ob-scroll tablewrap" tabindex="0" role="region" aria-labelledby="cap-faults"><table class="ob-table "><caption id="cap-faults">Faults in version 0.1 and their fixes</caption><thead><tr><th scope="col">Part</th><th scope="col">Version 0.1</th><th scope="col">Now</th></tr></thead><tbody><tr><th scope="row">Checkbox</th><td>Filled green when on: 1.3 to 1 against white</td><td>Flips to black with a green tick: 15.6 to 1</td></tr><tr><th scope="row">Meter</th><td>The value was the edge between green and white</td><td>An ink edge marks it: 21 to 1</td></tr><tr><th scope="row">Billboard type</th><td>Could grow to 2.9 times its smallest size, so zoom could fail to double it</td><td>2.5 times at most</td></tr><tr><th scope="row">Text sizes</th><td>Set in pixels, so they ignored the reader&rsquo;s browser size</td><td>Set in rem</td></tr><tr><th scope="row">Focus in menus and lists</th><td>The next row covered part of the ring</td><td>The ring sits inside the row</td></tr><tr><th scope="row">Select</th><td>Under 24px tall in Safari, which ignores a height set on its own control</td><td>Drawn by us, 36px, or 48px under a finger</td></tr><tr><th scope="row">State marks</th><td>Vanished in Windows contrast themes</td><td>Drawn again in the reader&rsquo;s own colors</td></tr><tr><th scope="row">Working mark</th><td>Stopped only for people who had set reduced motion</td><td>Any page can stop it with one attribute</td></tr></tbody></table></div>
+
+  <h3 class="ob-title">Who does what</h3>
+  <p class="ob-read">A system can make the right thing easy. It cannot write your labels.</p>
+  <div class="ob-scroll tablewrap" tabindex="0" role="region" aria-labelledby="cap-who"><table class="ob-table "><caption id="cap-who">What the system does and what is left to you</caption><thead><tr><th scope="col">Subject</th><th scope="col">The system does</th><th scope="col">You still do</th></tr></thead><tbody><tr><th scope="row">Names</th><td>Ties labels, hints and errors to their control</td><td>Write words that make sense by themselves</td></tr><tr><th scope="row">Contrast</th><td>Every text token passes on every ground</td><td>Keep neon lettering off white</td></tr><tr><th scope="row">Keyboard</th><td>Arrows, Escape, Home, End, focus that comes back</td><td>Put things on the page in the order they are read</td></tr><tr><th scope="row">State</th><td>A shape and a name for each</td><td>Say why, in words, where it happened</td></tr><tr><th scope="row">Errors</th><td>The cross, the frame, the link to the field</td><td>Write the sentence that says how to fix it</td></tr><tr><th scope="row">Motion</th><td>Holds still when asked</td><td>Add nothing that moves without a reason</td></tr></tbody></table></div>
+
+  <h3 class="ob-title">Focus, on every ground</h3>
+  <p class="ob-read">Orange alone is 1.9 to 1 on white, too faint to find. So the ring is orange with an ink edge outside it. <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible">2.4.7 Focus Visible</a> and <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast">1.4.11 Non-text Contrast</a>.</p>
+  <ul class="rings"><li style="background:#fff;" data-ob="light"><span class="ring" role="img" aria-label="Focus ring on White">White</span></li><li style="background:#000;" data-ob="dark"><span class="ring" role="img" aria-label="Focus ring on Black">Black</span></li><li style="background:var(--ob-pink);" data-ob="light"><span class="ring" role="img" aria-label="Focus ring on Pink">Pink</span></li><li style="background:var(--ob-green);" data-ob="light"><span class="ring" role="img" aria-label="Focus ring on Green">Green</span></li><li style="background:var(--ob-orange);" data-ob="light"><span class="ring" role="img" aria-label="Focus ring on Orange">Orange</span></li><li style="background:var(--ob-red);" data-ob="light"><span class="ring" role="img" aria-label="Focus ring on Red">Red</span></li></ul>
+
+  <h3 class="ob-title">Your settings, not ours</h3>
+  <p class="ob-read">The system follows these from your device. The Display button at the top tries most of them on this page.</p>
+  <dl class="prefs">
+    <div><dt>Dark or light</dt><dd>Two designed themes. In dark, reading text drops to off-white and pane edges to gray, because a full screen of white lines shouts.</dd></div>
+    <div><dt>More contrast</dt><dd>Grays go, hairlines turn to ink, and small colored text darkens to 7 to 1.</dd></div>
+    <div><dt>Less motion</dt><dd>Nothing moves. Nothing is lost either, because motion never carries the meaning.</dd></div>
+    <div><dt>Windows contrast themes</dt><dd>Your colors replace ours. Shadows go, so whatever we said with a fill or a shadow is said again with a border or your highlight color.</dd></div>
+    <div><dt>Larger text and zoom</dt><dd>Sizes are in rem. At 200% the page still reads, and at 400% it is one column.</dd></div>
+  </dl>
+  <figure class="shot"><img src="docs/forced-colors.png" width="1200" height="620" loading="lazy" alt="State marks, buttons, checkboxes, switches, tabs, a meter and an error notice on black. Lines and words are white. What is chosen, on or filling up is light blue. The button that is off is green with a dashed frame. Each state mark keeps its own shape."><figcaption>The same parts in forced colors, as Chromium emulates it.</figcaption></figure>
+</section>
+
+<section id="color">
+  <h2 class="ob-section-title">Color</h2>
+  <p class="ob-read lede">Two grounds. Five signals, and each one means a single thing wherever it appears.</p>
+  <ul class="sws"><li class="sw"><div style="background:var(--ob-pink)"><span class="n">Pink<br>is you</span><span class="h">#FF23FC</span></div><p>Your action and your turn: approve, sign in, needs you, you are here.</p><p class="from"><span class="ob-chip is-go">From the site</span></p></li><li class="sw"><div style="background:var(--ob-green)"><span class="n">Green<br>is go</span><span class="h">#00FF80</span></div><p>Working, on, progress, success.</p><p class="from"><span class="ob-chip is-go">From the site</span></p></li><li class="sw"><div style="background:var(--ob-orange)"><span class="n">Orange<br>is the system</span><span class="h">#FFAA00</span></div><p>The machine telling you something: notices, warnings, the focus ring.</p><p class="from"><span class="ob-chip is-go">From the site</span></p></li><li class="sw"><div style="background:var(--ob-red)"><span class="n">Red<br>is stop</span><span class="h">#FF3B14</span></div><p>Errors and deleting. A site rarely needs it. A tool does.</p><p class="from"><span class="ob-chip is-you">New</span></p></li><li class="sw"><div style="background:var(--ob-blue)"><span class="n">Blue<br>is beside</span><span class="h">#0095FF</span></div><p>Off the main thread: a side question, a helper in the background. Only in tools.</p><p class="from"><span class="ob-chip is-you">New</span></p></li></ul>
+
+  <h3 class="ob-title">Where each neon may be used</h3>
+  <p class="ob-read">Small text needs 4.5 to 1. Shapes, and bold text from 24px, need 3. These ratios are worked out from the tokens as the page loads.</p>
+  <div class="ob-scroll tablewrap" tabindex="0" role="region" aria-labelledby="cap-ratios"><table class="ob-table" id="ratios"><caption id="cap-ratios">Contrast of each signal</caption><thead><tr><th scope="col">Signal</th><th scope="col">Black on it</th><th scope="col">It on black</th><th scope="col">It on white</th><th scope="col">White on it</th><th scope="col">For small text on white</th></tr></thead><tbody></tbody></table></div>
+
+  <h3 class="ob-title">Try a pair</h3>
+  <form class="pairing" id="pairing">
+    <div><label class="ob-label" for="fg">Text or shape</label><select class="ob-field" id="fg"></select></div>
+    <div><label class="ob-label" for="bg">Ground</label><select class="ob-field" id="bg"></select></div>
+    <svg class="pair-show" id="pair-show" aria-hidden="true" viewBox="0 0 150 62"><rect width="150" height="62"/><text x="75" y="39" text-anchor="middle">Orbit</text></svg>
+    <output class="pair-out" id="pair-out" for="fg bg"></output>
+  </form>
+
+  <h3 class="ob-title">With color taken away</h3>
+  <p class="ob-read">About one man in twelve sees color differently. Red and pink are only 1.2 to 1 apart in brightness, and tritanopia and grayscale bring them closer still. Blue and pink come close in protanopia and deuteranopia. The shapes do not change.</p>
+  <div class="eyes"><figure class="eye"><div class="eye-in"><div class="eye-sw" aria-hidden="true"><i style="background:var(--ob-pink)"></i><i style="background:var(--ob-green)"></i><i style="background:var(--ob-orange)"></i><i style="background:var(--ob-red)"></i><i style="background:var(--ob-blue)"></i></div><ul><li><i class="ob-state is-working" aria-hidden="true"></i> Working</li><li><i class="ob-state is-you" aria-hidden="true"></i> Needs you</li><li><i class="ob-state is-stop" aria-hidden="true"></i> Error</li><li><i class="ob-state is-done" aria-hidden="true"></i> Done</li><li><i class="ob-state is-idle" aria-hidden="true"></i> Idle</li><li><i class="ob-state is-off" aria-hidden="true"></i> Offline</li><li><i class="ob-state is-helper" aria-hidden="true"></i> Helper</li><li><i class="ob-state is-system" aria-hidden="true"></i> Stalled</li></ul></div><figcaption>Full color</figcaption></figure><figure class="eye"><div class="eye-in see-protan"><div class="eye-sw" aria-hidden="true"><i style="background:var(--ob-pink)"></i><i style="background:var(--ob-green)"></i><i style="background:var(--ob-orange)"></i><i style="background:var(--ob-red)"></i><i style="background:var(--ob-blue)"></i></div><ul><li><i class="ob-state is-working" aria-hidden="true"></i> Working</li><li><i class="ob-state is-you" aria-hidden="true"></i> Needs you</li><li><i class="ob-state is-stop" aria-hidden="true"></i> Error</li><li><i class="ob-state is-done" aria-hidden="true"></i> Done</li><li><i class="ob-state is-idle" aria-hidden="true"></i> Idle</li><li><i class="ob-state is-off" aria-hidden="true"></i> Offline</li><li><i class="ob-state is-helper" aria-hidden="true"></i> Helper</li><li><i class="ob-state is-system" aria-hidden="true"></i> Stalled</li></ul></div><figcaption>Protanopia</figcaption></figure><figure class="eye"><div class="eye-in see-deutan"><div class="eye-sw" aria-hidden="true"><i style="background:var(--ob-pink)"></i><i style="background:var(--ob-green)"></i><i style="background:var(--ob-orange)"></i><i style="background:var(--ob-red)"></i><i style="background:var(--ob-blue)"></i></div><ul><li><i class="ob-state is-working" aria-hidden="true"></i> Working</li><li><i class="ob-state is-you" aria-hidden="true"></i> Needs you</li><li><i class="ob-state is-stop" aria-hidden="true"></i> Error</li><li><i class="ob-state is-done" aria-hidden="true"></i> Done</li><li><i class="ob-state is-idle" aria-hidden="true"></i> Idle</li><li><i class="ob-state is-off" aria-hidden="true"></i> Offline</li><li><i class="ob-state is-helper" aria-hidden="true"></i> Helper</li><li><i class="ob-state is-system" aria-hidden="true"></i> Stalled</li></ul></div><figcaption>Deuteranopia</figcaption></figure><figure class="eye"><div class="eye-in see-tritan"><div class="eye-sw" aria-hidden="true"><i style="background:var(--ob-pink)"></i><i style="background:var(--ob-green)"></i><i style="background:var(--ob-orange)"></i><i style="background:var(--ob-red)"></i><i style="background:var(--ob-blue)"></i></div><ul><li><i class="ob-state is-working" aria-hidden="true"></i> Working</li><li><i class="ob-state is-you" aria-hidden="true"></i> Needs you</li><li><i class="ob-state is-stop" aria-hidden="true"></i> Error</li><li><i class="ob-state is-done" aria-hidden="true"></i> Done</li><li><i class="ob-state is-idle" aria-hidden="true"></i> Idle</li><li><i class="ob-state is-off" aria-hidden="true"></i> Offline</li><li><i class="ob-state is-helper" aria-hidden="true"></i> Helper</li><li><i class="ob-state is-system" aria-hidden="true"></i> Stalled</li></ul></div><figcaption>Tritanopia</figcaption></figure><figure class="eye"><div class="eye-in see-gray"><div class="eye-sw" aria-hidden="true"><i style="background:var(--ob-pink)"></i><i style="background:var(--ob-green)"></i><i style="background:var(--ob-orange)"></i><i style="background:var(--ob-red)"></i><i style="background:var(--ob-blue)"></i></div><ul><li><i class="ob-state is-working" aria-hidden="true"></i> Working</li><li><i class="ob-state is-you" aria-hidden="true"></i> Needs you</li><li><i class="ob-state is-stop" aria-hidden="true"></i> Error</li><li><i class="ob-state is-done" aria-hidden="true"></i> Done</li><li><i class="ob-state is-idle" aria-hidden="true"></i> Idle</li><li><i class="ob-state is-off" aria-hidden="true"></i> Offline</li><li><i class="ob-state is-helper" aria-hidden="true"></i> Helper</li><li><i class="ob-state is-system" aria-hidden="true"></i> Stalled</li></ul></div><figcaption>Grayscale</figcaption></figure></div>
+  <p class="note-line">These are simulations at full strength, from <a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html">Machado, Oliveira and Fernandes, 2009</a>. Most people with a color vision deficiency have a milder one. The Display button puts everything below the top bar through them.</p>
+
+  <h3 class="ob-title">Do and don&rsquo;t</h3>
+  <div class="pairs"><div class="pair"><figure><div class="ex" data-example="wrong"><svg viewBox="0 0 220 40" width="220" height="40" role="img" aria-label="The words build passed, in green on white, too faint to read"><rect width="220" height="40" fill="#fff"/><text x="110" y="26" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="16" fill="#00FF80">Build passed</text></svg></div><figcaption><b class="no">Don&rsquo;t</b> Set a neon as lettering on white. This is 1.3 to 1.</figcaption></figure><figure><div class="ex"><span class="ob-chip is-go" style="font-size:.875rem">Build passed</span></div><figcaption><b class="yes">Do</b> Put it in a black chip. The same green is now 15.6 to 1.</figcaption></figure></div><div class="pair"><figure><div class="ex" data-example="wrong"><span role="img" aria-label="Three round dots that differ only in color" class="dots"><i style="background:var(--ob-green)"></i><i style="background:var(--ob-orange)"></i><i style="background:var(--ob-red)"></i></span></div><figcaption><b class="no">Don&rsquo;t</b> Tell states apart by color alone.</figcaption></figure><figure><div class="ex"><span role="img" aria-label="Three state marks, each a different shape: working, needs you, error" class="dots"><i class="ob-state is-working"></i><i class="ob-state is-you"></i><i class="ob-state is-stop"></i></span></div><figcaption><b class="yes">Do</b> Give each state its own shape, and a name.</figcaption></figure></div><div class="pair"><figure><div class="ex" data-example="wrong"><span role="img" aria-label="Three pink buttons in a row" class="fake"><i class="ob-btn is-you">Files</i><i class="ob-btn is-you">Share</i><i class="ob-btn is-you">Merge it</i></span></div><figcaption><b class="no">Don&rsquo;t</b> Use pink because it looks good. Now nothing is waiting on you, or everything is.</figcaption></figure><figure><div class="ex"><span role="img" aria-label="Two plain buttons and one pink one, Merge it" class="fake"><i class="ob-btn">Files</i><i class="ob-btn">Share</i><i class="ob-btn is-you">Merge it</i></span></div><figcaption><b class="yes">Do</b> Keep pink for the one answer the work is waiting for.</figcaption></figure></div></div>
+
+  <h3 class="ob-title">Neutrals <span class="ob-chip is-you">New</span></h3>
+  <ul class="neu"><li style="background:var(--ob-ground)">Ground</li><li style="background:var(--ob-panel)">Panel: a second pane</li><li style="background:var(--ob-hover)">Hover: under the pointer</li><li style="background:var(--ob-line);color:var(--ob-text)">Line: between rows</li><li style="background:var(--ob-text-3);color:var(--ob-ground)">Text 3: the faintest text</li><li style="background:var(--ob-ink);color:var(--ob-on-ink)">Ink: titles, frames, selection</li></ul>
+  <p class="cap">Pure grays with no tint, for long lists and panes. A poster never uses them as a background.</p>
+</section>
+
+<section id="type">
+  <h2 class="ob-section-title">Type</h2>
+  <p class="ob-read lede">Four faces with four jobs, all under the SIL Open Font License.</p>
+  <dl class="specs">
+  <div><dt>Figtree 700. Titles, names, buttons</dt><dd class="ob-hero">Zero gap.</dd></div>
+  <div><dt>Page title</dt><dd class="ob-page-title">Fly the ship</dd></div>
+  <div><dt>Section title</dt><dd class="ob-section-title">What it actually costs</dd></div>
+  <div><dt>Courier Prime 700. The system speaking</dt><dd class="ob-system">No surprises at checkout. Here is the whole bill.</dd></div>
+  <div><dt>Inter 400. Reading</dt><dd class="ob-read">One person holds the vision across the entire arc: research, synthesis, design, build, ship. The tools are the multiplier. The intent is yours.</dd></div>
+  <div><dt>JetBrains Mono. Code and terminals</dt><dd class="mono">git switch -c feature/orbit &amp;&amp; npm run build</dd></div>
+  </dl>
+  <h3 class="ob-title">App sizes <span class="ob-chip is-you">New</span></h3>
+  <dl class="specs small">
+  <div><dt>1.375rem, 22px. Screen title</dt><dd style="font:700 var(--ob-text-xl)/1.4 var(--ob-font-display)">Navigation</dd></div>
+  <div><dt>1.125rem, 18px. Panel title</dt><dd style="font:700 var(--ob-text-lg)/1.4 var(--ob-font-display)">Where we left off</dd></div>
+  <div><dt>0.9375rem, 15px. Reading. 16px on a phone</dt><dd style="font:400 var(--ob-text-body)/1.6 var(--ob-font-body)">The burn is finished and the new heading holds. Two checks are left before docking.</dd></div>
+  <div><dt>0.875rem, 14px. Controls and rows</dt><dd style="font:500 var(--ob-text-md)/1.4 var(--ob-font-body)">Move to project</dd></div>
+  <div><dt>0.8125rem, 13px. Metadata</dt><dd style="font:400 var(--ob-text-sm)/1.4 var(--ob-font-body)">Updated 4 minutes ago by Engineering</dd></div>
+  <div><dt>0.75rem, 12px. Times and hints. Nothing is smaller</dt><dd style="font:700 var(--ob-text-xs)/1.4 var(--ob-font-system)">14:02 read 6 files</dd></div>
+  </dl>
+  <h3 class="ob-title">Setting it</h3>
+  <ul class="tidy">
+    <li>Sentence case. Capitals on one billboard title and nowhere else. Browsers pass CSS capitals on to screen readers, and some will spell out a short word.</li>
+    <li>Big type may grow with the window, but its largest size is never more than <a href="https://www.oddbird.net/2025/08/26/type-visual/">2.5 times its smallest</a>. Past that, browser zoom can fail to double the text. <a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text">1.4.4 Resize Text</a>.</li>
+    <li>Lines of reading stop at 45rem. Boxes grow with their text, so your own spacing does not clip anything. <a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing">1.4.12 Text Spacing</a>.</li>
+    <li>No italics for emphasis and no letter-spacing.</li>
+  </ul>
+</section>
+
+<section id="shape">
+  <h2 class="ob-section-title">Shape and motion</h2>
+  <p class="ob-read lede">No corners, no blur, no fades. Things flip, or they lift. Try them with the pointer or with Tab.</p>
+  <ul class="moves">
+    <li><div><button class="ob-btn" type="button">Flip</button></div><p>Small controls swap ground and ink. <span class="ob-chip is-go">From the site</span></p></li>
+    <li><div><button class="ob-slab" type="button">Lift</button></div><p>A slab rises 2px and its shadow grows to 6px. Pressing lands it flat. <span class="ob-chip is-go">From the site</span></p></li>
+    <li><div class="bleed"><span class="ob-bar ob-title">Bleed</span></div><p>A block runs off one edge of its container. The brand&rsquo;s signature. <span class="ob-chip is-go">From the site</span></p></li>
+  </ul>
+  <p class="ob-read">Every move takes 150ms on one curve. Nothing on this page moves by itself except the working mark, and Motion under Display stops that. <a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide">2.2.2 Pause, Stop, Hide</a>.</p>
+  <h3 class="ob-title">Space</h3>
+  <p class="ob-read">Multiples of 4.</p>
+  <ul class="space"><li><i style="width:4px" aria-hidden="true"></i><span>4</span></li><li><i style="width:8px" aria-hidden="true"></i><span>8</span></li><li><i style="width:12px" aria-hidden="true"></i><span>12</span></li><li><i style="width:16px" aria-hidden="true"></i><span>16</span></li><li><i style="width:24px" aria-hidden="true"></i><span>24</span></li><li><i style="width:32px" aria-hidden="true"></i><span>32</span></li><li><i style="width:48px" aria-hidden="true"></i><span>48</span></li><li><i style="width:64px" aria-hidden="true"></i><span>64</span></li><li><i style="width:96px" aria-hidden="true"></i><span>96</span></li></ul>
+</section>
+
+<section id="parts">
+  <h2 class="ob-section-title">Parts</h2>
+  <p class="ob-read lede">Twelve parts. Beside each one is a live readout of what the browser hands to assistive tech, made from the part itself. Use the part and watch it change.</p>
+
+  <article class="part" id="button" aria-labelledby="button-h">
+    <h3 class="part-title" id="button-h">Button <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">One thing happens. Under the pointer it flips. Pink is kept for the button that answers something waiting on you.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <div class="line">
+        <button class="ob-btn is-primary" type="button">Send</button>
+        <button class="ob-btn is-you" type="button">Approve</button>
+        <button class="ob-btn" type="button">Open</button>
+        <button class="ob-btn is-quiet" type="button">Cancel</button>
+        <button class="ob-btn is-stop" type="button">Delete</button>
+        <button class="ob-btn" type="button" aria-disabled="true" aria-describedby="why">Publish</button>
+      </div>
+      <p class="ob-help" id="why">You can publish once the build has passed.</p>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Button: </span>What assistive tech is given</h4><ul data-heard="button"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Button: </span>Keyboard</h4><dl class="keys"><div><dt><kbd class="ob-kbd">Tab</kbd></dt><dd>Moves to the button</dd></div><div><dt><kbd class="ob-kbd">Enter</kbd> <kbd class="ob-kbd">Space</kbd></dt><dd>Presses it</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Button: </span>Use it for</h4><p>Doing something here: send, open, delete. The label is a verb that makes sense by itself.</p><h4><span class="ob-sr">Button: </span>Not for</h4><p>Going somewhere. That is a link, and a link can be opened in a new tab.</p></div>
+      <div><h4><span class="ob-sr">Button: </span>Built in</h4><ul class="tidy"><li>A real <code>&lt;button&gt;</code></li><li>36px tall, 48px under a finger</li><li>A button that is off for now stays in the Tab order and says why</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum">1.4.3 Contrast</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum">2.5.8 Target Size</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for button</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="choice" aria-labelledby="choice-h">
+    <h3 class="part-title" id="choice-h">Checkbox, switch and options <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">Three ways to choose. A checkbox is part of an answer you will send. A switch takes effect at once. Options are a few answers of which one is always on.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <div class="line">
+        <label class="ob-choice"><input type="checkbox" class="ob-check" checked> Notify me</label>
+        <label class="ob-choice"><input type="checkbox" class="ob-check"> Include logs</label>
+        <label class="ob-choice"><input type="checkbox" role="switch" class="ob-switch" checked> Follow along</label>
+      </div>
+      <fieldset class="ob-fieldset bare">
+        <legend class="ob-label">Show</legend>
+        <div class="ob-options">
+          <label><input type="radio" name="show" checked>Chat</label>
+          <label><input type="radio" name="show">Files</label>
+          <label><input type="radio" name="show">Terminal</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Checkbox, switch and options: </span>What assistive tech is given</h4><ul data-heard="choice"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Checkbox, switch and options: </span>Keyboard</h4><dl class="keys"><div><dt><kbd class="ob-kbd">Space</kbd></dt><dd>Turns a checkbox or switch on or off</dd></div><div><dt><kbd class="ob-kbd">←</kbd> <kbd class="ob-kbd">→</kbd></dt><dd>Moves the choice in a set of options</dd></div><div><dt><kbd class="ob-kbd">Tab</kbd></dt><dd>Goes past the set, not through it</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Checkbox, switch and options: </span>Use it for</h4><p>Two to five short options. More than that is a list or a select.</p><h4><span class="ob-sr">Checkbox, switch and options: </span>Not for</h4><p>Actions. If picking it does something you cannot undo, use a button.</p></div>
+      <div><h4><span class="ob-sr">Checkbox, switch and options: </span>Built in</h4><ul class="tidy"><li>Native inputs under every one</li><li>The words are part of the target</li><li>On is a different shape, so it does not rest on the green</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color">1.4.1 Use of Color</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast">1.4.11 Non-text Contrast</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum">2.5.8 Target Size</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for checkbox, switch and options</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="field" aria-labelledby="field-h">
+    <h3 class="part-title" id="field-h">Text field <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">A label above, a frame, and a sentence that says how to fix it. Try sending this one empty, then with <code>main</code>.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <form novalidate data-demo-form>
+        <label class="ob-label" for="branch">Branch <span class="req">(required)</span></label>
+        <input class="ob-field" id="branch" name="branch" required autocomplete="off" spellcheck="false" aria-describedby="branch-hint">
+        <p class="ob-help" id="branch-hint">For example, feature/dock.</p>
+        <button class="ob-btn is-primary" type="submit">Create branch</button>
+      </form>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Text field: </span>What assistive tech is given</h4><ul data-heard="field"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Text field: </span>Keyboard</h4><dl class="keys"><div><dt><kbd class="ob-kbd">Tab</kbd></dt><dd>Moves to the field, then the button</dd></div><div><dt><kbd class="ob-kbd">Enter</kbd></dt><dd>Sends the form. If something is wrong, focus goes to the first field that needs you</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Text field: </span>Use it for</h4><p>Anything typed. Say what is needed before the mistake, not after it.</p><h4><span class="ob-sr">Text field: </span>Not for</h4><p>Hiding the label in the placeholder. It leaves as soon as you type.</p></div>
+      <div><h4><span class="ob-sr">Text field: </span>Built in</h4><ul class="tidy"><li>The hint and the error are tied to the field, so they are read with it</li><li>An error is a cross, a thicker frame and a sentence</li><li>Checked on send, so nobody is told off halfway through a word</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast">1.4.11 Non-text Contrast</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification">3.3.1 Error Identification</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions">3.3.2 Labels or Instructions</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion">3.3.3 Error Suggestion</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for text field</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="tabs" aria-labelledby="tabs-h">
+    <h3 class="part-title" id="tabs-h">Tabs <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">A few views of the same thing, one at a time. The chosen one flips to ink.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <div class="ob-tabs" role="tablist" aria-label="Session">
+        <button role="tab" type="button" id="t1" aria-controls="p1" aria-selected="true">Changes</button>
+        <button role="tab" type="button" id="t2" aria-controls="p2" aria-selected="false">Tests</button>
+        <button role="tab" type="button" id="t3" aria-controls="p3" aria-selected="false">Log</button>
+      </div>
+      <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">Two files changed. The docking call has its new name.</div>
+      <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>40 passed. None failed.</div>
+      <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>14:02 read 6 files. 14:03 ran the tests.</div>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Tabs: </span>What assistive tech is given</h4><ul data-heard="tabs"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Tabs: </span>Keyboard</h4><dl class="keys"><div><dt><kbd class="ob-kbd">Tab</kbd></dt><dd>Moves to the chosen tab, then to its panel</dd></div><div><dt><kbd class="ob-kbd">←</kbd> <kbd class="ob-kbd">→</kbd></dt><dd>Moves between tabs and shows each one</dd></div><div><dt><kbd class="ob-kbd">Home</kbd> <kbd class="ob-kbd">End</kbd></dt><dd>First and last tab</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Tabs: </span>Use it for</h4><p>Views someone moves between often, such as changes, tests and log.</p><h4><span class="ob-sr">Tabs: </span>Not for</h4><p>Steps in order, or things people need to compare. Put those on the page.</p></div>
+      <div><h4><span class="ob-sr">Tabs: </span>Built in</h4><ul class="tidy"><li>One Tab stop for the set</li><li>Each panel is named by its tab</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard">2.1.1 Keyboard</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order">2.4.3 Focus Order</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for tabs</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="menu" aria-labelledby="menu-h">
+    <h3 class="part-title" id="menu-h">Menu <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">A short list of actions that floats, so it gets the hard shadow. Delete goes last, under a rule.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <div class="ob-pop">
+        <button class="ob-btn" type="button" id="more" data-ob-menu aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu">Session actions</button>
+        <div class="ob-menu" role="menu" id="more-menu" aria-labelledby="more" hidden>
+          <button role="menuitem" type="button">Rename</button>
+          <button role="menuitem" type="button">Move to project</button>
+          <button role="menuitem" type="button">Copy link</button>
+          <button role="menuitem" type="button" class="is-stop">Close session</button>
+        </div>
+      </div>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Menu: </span>What assistive tech is given</h4><ul data-heard="menu"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Menu: </span>Keyboard</h4><dl class="keys"><div><dt><kbd class="ob-kbd">Enter</kbd> <kbd class="ob-kbd">Space</kbd> <kbd class="ob-kbd">↓</kbd></dt><dd>Opens it on the first item</dd></div><div><dt><kbd class="ob-kbd">↑</kbd></dt><dd>Opens it on the last item</dd></div><div><dt><kbd class="ob-kbd">↑</kbd> <kbd class="ob-kbd">↓</kbd> <kbd class="ob-kbd">Home</kbd> <kbd class="ob-kbd">End</kbd></dt><dd>Moves through the items</dd></div><div><dt>A letter</dt><dd>Jumps to the next item that starts with it</dd></div><div><dt><kbd class="ob-kbd">Esc</kbd></dt><dd>Closes it and goes back to the button</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Menu: </span>Use it for</h4><p>Four to ten actions on one thing.</p><h4><span class="ob-sr">Menu: </span>Not for</h4><p>Site navigation. That is a list of links, and it should be in view.</p></div>
+      <div><h4><span class="ob-sr">Menu: </span>Built in</h4><ul class="tidy"><li>Focus always comes back to where it was</li><li>The focused item flips, the same as under the pointer</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard">2.1.1 Keyboard</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap">2.1.2 No Keyboard Trap</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order">2.4.3 Focus Order</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for menu</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="dialog" aria-labelledby="dialog-h">
+    <h3 class="part-title" id="dialog-h">Dialog <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">It stops everything, so it had better matter. The title is the question and the buttons are the answers.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <button class="ob-btn is-stop" type="button" data-ob-dialog="ask">Close session</button>
+      <dialog class="ob-dialog" id="ask" aria-labelledby="ask-title" aria-describedby="ask-text">
+        <div class="ob-dialog-head"><h4 class="ob-title" id="ask-title">Close this session?</h4></div>
+        <p class="ob-dialog-body" id="ask-text">The agent is still working. Closing stops it, and the last four minutes are lost.</p>
+        <div class="ob-dialog-foot">
+          <button class="ob-btn" type="button" data-ob-close="keep" autofocus>Keep it open</button>
+          <button class="ob-btn is-stop" type="button" data-ob-close="close">Close session</button>
+        </div>
+      </dialog>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Dialog: </span>What assistive tech is given</h4><ul data-heard="dialog"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Dialog: </span>Keyboard</h4><dl class="keys"><div><dt><kbd class="ob-kbd">Tab</kbd></dt><dd>Stays inside while it is open</dd></div><div><dt><kbd class="ob-kbd">Esc</kbd></dt><dd>Closes it and changes nothing</dd></div><div><dt>On closing</dt><dd>Focus goes back to the button that opened it</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Dialog: </span>Use it for</h4><p>Something that cannot be undone, or that has to be answered first.</p><h4><span class="ob-sr">Dialog: </span>Not for</h4><p>News. Use a notice or a toast.</p></div>
+      <div><h4><span class="ob-sr">Dialog: </span>Built in</h4><ul class="tidy"><li>The browser&rsquo;s own <code>&lt;dialog&gt;</code>, so the page behind it is really out of reach</li><li>Focus starts on the safe answer</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap">2.1.2 No Keyboard Trap</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order">2.4.3 Focus Order</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for dialog</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="toast" aria-labelledby="toast-h">
+    <h3 class="part-title" id="toast-h">Toast and notice <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">The machine telling you something. A toast reports what just happened. A notice stays on the page, next to what it is about.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <div class="line">
+        <button class="ob-btn" type="button" data-toast="Branch pushed">Push the branch</button>
+        <button class="ob-btn" type="button" data-toast="Link copied">Copy link</button>
+      </div>
+      <div class="ob-notice"><span><b>Disk is 91% full.</b> Builds stop at 95%.</span></div>
+      <div class="ob-notice is-stop"><i class="ob-state is-stop" role="img" aria-label="Error"></i><span><b>The build failed.</b> Two tests did not pass. Nothing was deployed.</span></div>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Toast and notice: </span>What assistive tech is given</h4><ul data-heard="toast"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Toast and notice: </span>Keyboard</h4><dl class="keys"><div><dt>Nothing</dt><dd>A toast never takes focus. You carry on where you were</dd></div><div><dt><kbd class="ob-kbd">Tab</kbd></dt><dd>Dismiss is at the end of the page. Afterward, focus goes back</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Toast and notice: </span>Use it for</h4><p>Toast: a result you asked for. Notice: something that stays true until it is fixed.</p><h4><span class="ob-sr">Toast and notice: </span>Not for</h4><p>An error that needs an answer. A message people may miss must also be somewhere else.</p></div>
+      <div><h4><span class="ob-sr">Toast and notice: </span>Built in</h4><ul class="tidy"><li>Read out through one quiet live region that is there from the start</li><li>No timer. It leaves when you say so</li><li>Three at most</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color">1.4.1 Use of Color</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable">2.2.1 Timing Adjustable</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages">4.1.3 Status Messages</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for toast and notice</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="tooltip" aria-labelledby="tooltip-h">
+    <h3 class="part-title" id="tooltip-h">Tooltip <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">A name for a control that is only an icon. If people need the words to do the job, print the words.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <div class="ob-pop">
+        <button class="ob-btn is-icon" type="button" data-ob-tip aria-labelledby="new-tip"><svg class="ob-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></button>
+        <span class="ob-tip" role="tooltip" id="new-tip" hidden>New chat</span>
+      </div>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Tooltip: </span>What assistive tech is given</h4><ul data-heard="tooltip"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Tooltip: </span>Keyboard</h4><dl class="keys"><div><dt><kbd class="ob-kbd">Tab</kbd></dt><dd>Shows it when the button gets focus</dd></div><div><dt><kbd class="ob-kbd">Esc</kbd></dt><dd>Puts it away without moving focus</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Tooltip: </span>Use it for</h4><p>Naming icon buttons in a toolbar.</p><h4><span class="ob-sr">Tooltip: </span>Not for</h4><p>Rules, errors or links. A finger cannot hover.</p></div>
+      <div><h4><span class="ob-sr">Tooltip: </span>Built in</h4><ul class="tidy"><li>You can move the pointer onto it, and it stays</li><li>It is the button&rsquo;s real name, not a copy of it</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus">1.4.13 Content on Hover or Focus</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name">2.5.3 Label in Name</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for tooltip</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="status" aria-labelledby="status-h">
+    <h3 class="part-title" id="status-h">State marks and chips <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">Eight states, eight shapes. The working mark is a block in orbit. A chip puts a fact in words; the loud one means it is your turn.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <ul class="states">
+        <li><i class="ob-state is-working" role="img" aria-label="Working"></i> Engineering</li>
+        <li><i class="ob-state is-you" role="img" aria-label="Needs you"></i> Navigation <span class="ob-chip is-loud is-you" aria-hidden="true">Needs you</span></li>
+        <li><i class="ob-state is-stop" role="img" aria-label="Error"></i> Sensors</li>
+        <li><i class="ob-state is-done" role="img" aria-label="Done"></i> Cargo</li>
+        <li><i class="ob-state is-idle" role="img" aria-label="Idle"></i> Archive</li>
+        <li><i class="ob-state is-off" role="img" aria-label="Offline"></i> Probe</li>
+        <li><i class="ob-state is-helper" role="img" aria-label="Helper working"></i> Star chart search</li>
+        <li><i class="ob-state is-system" role="img" aria-label="Stalled"></i> Tide tables</li>
+      </ul>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">State marks and chips: </span>What assistive tech is given</h4><ul data-heard="status"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">State marks and chips: </span>Keyboard</h4><dl class="keys"><div><dt>None</dt><dd>These are not controls</dd></div></dl></div>
+      <div><h4><span class="ob-sr">State marks and chips: </span>Use it for</h4><p>The state of a thing that works by itself: an agent, a build, a ship.</p><h4><span class="ob-sr">State marks and chips: </span>Not for</h4><p>Categories or people. Those get a word and no color. Modes have marks of their own, below.</p></div>
+      <div><h4><span class="ob-sr">State marks and chips: </span>Built in</h4><ul class="tidy"><li>Every mark has its word as a text alternative</li><li>The loud chip repeats the mark, so it is hidden from screen readers and nothing is read twice</li><li>Holds still when motion is off</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content">1.1.1 Non-text Content</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color">1.4.1 Use of Color</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast">1.4.11 Non-text Contrast</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide">2.2.2 Pause, Stop, Hide</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for state marks and chips</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="message" aria-labelledby="message-h">
+    <h3 class="part-title" id="message-h">Message box and modes <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">Three boxes that send to three places, so they never look alike. The mode chip says how much the tool may do before it asks: an outline plans, a solid block acts, and orange acts without asking.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <div class="ob-composer">
+        <label class="ob-sr" for="to-chat">Reply to Navigation</label>
+        <textarea id="to-chat" placeholder="Reply to Navigation"></textarea>
+        <div><span class="ob-mode is-plan">Plan</span><button class="ob-btn is-primary" type="button">Send</button></div>
+      </div>
+      <div class="ob-composer is-side">
+        <label class="ob-composer-to" for="to-side"><i class="ob-state is-helper" aria-hidden="true"></i>Side question: not part of the chat</label>
+        <textarea id="to-side" placeholder="Ask without stopping the work"></textarea>
+        <div><span class="ob-mode is-auto">Auto</span><button class="ob-btn is-side" type="button">Ask</button></div>
+      </div>
+      <div class="ob-composer is-shell">
+        <label class="ob-composer-to" for="to-shell"><span aria-hidden="true">!</span>Shell command: runs on this machine</label>
+        <textarea id="to-shell" spellcheck="false" placeholder="git status"></textarea>
+        <div><span class="ob-meta">Return runs it</span><button class="ob-btn" type="button">Run</button></div>
+      </div>
+      <p class="line"><span class="ob-mode is-plan">Plan</span> <span class="ob-mode is-auto">Auto</span> <span class="ob-mode is-shell">Shell</span> <span class="ob-mode is-system">Accept edits</span></p>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Message box and modes: </span>What assistive tech is given</h4><ul data-heard="message"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Message box and modes: </span>Keyboard</h4><dl class="keys"><div><dt><kbd class="ob-kbd">Tab</kbd></dt><dd>Moves to the box, then its button</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Message box and modes: </span>Use it for</h4><p>Any tool where the same box can send words to different places, or where a tool can act by itself.</p><h4><span class="ob-sr">Message box and modes: </span>Not for</h4><p>Decoration. If everything goes to one place, use the plain box.</p></div>
+      <div><h4><span class="ob-sr">Message box and modes: </span>Built in</h4><ul class="tidy"><li>The header is the field&rsquo;s label, so where the words go is read out before you type</li><li>Color, header and button each say it, so no one has to see the blue</li><li>Each mode has its own fill, mark and word</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color">1.4.1 Use of Color</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast">1.4.11 Non-text Contrast</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions">3.3.2 Labels or Instructions</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for message box and modes</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="meter" aria-labelledby="meter-h">
+    <h3 class="part-title" id="meter-h">Meter <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">How much of something is used. The ink edge marks the value, because green against white is only 1.3 to 1.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <div class="meter-head"><span id="ctx">Context used</span><b aria-hidden="true">58%</b></div>
+      <div class="ob-meter" role="meter" aria-labelledby="ctx" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="58 percent"><i style="width:58%"></i></div>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Meter: </span>What assistive tech is given</h4><ul data-heard="meter"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Meter: </span>Keyboard</h4><dl class="keys"><div><dt>None</dt><dd>This is not a control</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Meter: </span>Use it for</h4><p>A level with a known limit, such as disk or context.</p><h4><span class="ob-sr">Meter: </span>Not for</h4><p>Work in progress with no known end. Use the working mark.</p></div>
+      <div><h4><span class="ob-sr">Meter: </span>Built in</h4><ul class="tidy"><li>The number is printed as well as drawn</li><li>Its value is given in words</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content">1.1.1 Non-text Content</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast">1.4.11 Non-text Contrast</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for meter</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="disclosure" aria-labelledby="disclosure-h">
+    <h3 class="part-title" id="disclosure-h">Disclosure <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">More, for people who want more. The code samples on this page are all this part.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <details class="ob-more">
+        <summary>What was read</summary>
+        <p class="pane">plot-0412.json and five more, at 14:02.</p>
+      </details>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Disclosure: </span>What assistive tech is given</h4><ul data-heard="disclosure"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Disclosure: </span>Keyboard</h4><dl class="keys"><div><dt><kbd class="ob-kbd">Enter</kbd> <kbd class="ob-kbd">Space</kbd></dt><dd>Opens and closes it</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Disclosure: </span>Use it for</h4><p>Detail that most people can skip.</p><h4><span class="ob-sr">Disclosure: </span>Not for</h4><p>Hiding something people need to decide.</p></div>
+      <div><h4><span class="ob-sr">Disclosure: </span>Built in</h4><ul class="tidy"><li>The browser&rsquo;s own <code>&lt;details&gt;</code>. Find in page can open it, where the browser supports that</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard">2.1.1 Keyboard</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for disclosure</span></summary><div data-code></div></details>
+  </article>
+  <article class="part" id="table" aria-labelledby="table-h">
+    <h3 class="part-title" id="table-h">Table <span class="ob-chip is-you">New</span></h3>
+    <p class="ob-read">Rules, no boxes. This one is real: it is the state of every part above. Sort it by any column with an arrow.</p>
+    <div class="bench">
+    <div class="demo" data-demo>
+      <div class="ob-scroll tablewrap" tabindex="0" role="region" aria-labelledby="cap-status">
+        <table class="ob-table" data-ob-sort>
+          <caption id="cap-status">Parts and what has been checked</caption>
+          <thead><tr><th scope="col" aria-sort="none"><button type="button">Part</button></th><th scope="col" aria-sort="none"><button type="button">Built on</button></th><th scope="col">Script checked</th><th scope="col">Screen reader</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Button</th><td>button</td><td>Keys, name, state</td><td>Not yet</td></tr>
+            <tr><th scope="row">Checkbox, switch and options</th><td>input</td><td>Keys, name, state</td><td>Not yet</td></tr>
+            <tr><th scope="row">Text field</th><td>input</td><td>Keys, name, error</td><td>Not yet</td></tr>
+            <tr><th scope="row">Tabs</th><td>ARIA tabs</td><td>Keys, name, state</td><td>Not yet</td></tr>
+            <tr><th scope="row">Menu</th><td>ARIA menu button</td><td>Keys, name, focus return</td><td>Not yet</td></tr>
+            <tr><th scope="row">Dialog</th><td>dialog</td><td>Keys, name, focus return</td><td>Not yet</td></tr>
+            <tr><th scope="row">Toast and notice</th><td>live region</td><td>Announcement region, focus return</td><td>Not yet</td></tr>
+            <tr><th scope="row">Tooltip</th><td>ARIA tooltip</td><td>Keys, name</td><td>Not yet</td></tr>
+            <tr><th scope="row">State marks and chips</th><td>text alternatives</td><td>Name</td><td>Not yet</td></tr>
+            <tr><th scope="row">Message box and modes</th><td>textarea</td><td>Name</td><td>Not yet</td></tr>
+            <tr><th scope="row">Meter</th><td>ARIA meter</td><td>Name, value</td><td>Not yet</td></tr>
+            <tr><th scope="row">Disclosure</th><td>details</td><td>Keys, state</td><td>Not yet</td></tr>
+            <tr><th scope="row">Table</th><td>table</td><td>Keys, sort state</td><td>Not yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="heard" data-ob="dark"><h4 class="heard-title"><span class="ob-sr">Table: </span>What assistive tech is given</h4><ul data-heard="table"></ul></div>
+    </div>
+    <div class="facts">
+      <div><h4><span class="ob-sr">Table: </span>Keyboard</h4><dl class="keys"><div><dt><kbd class="ob-kbd">Tab</kbd></dt><dd>Moves through the headers that sort, and to the table itself when it has to scroll</dd></div><div><dt><kbd class="ob-kbd">Enter</kbd> <kbd class="ob-kbd">Space</kbd></dt><dd>Sorts by that column, then turns it round</dd></div></dl></div>
+      <div><h4><span class="ob-sr">Table: </span>Use it for</h4><p>Things people compare across the same few facts.</p><h4><span class="ob-sr">Table: </span>Not for</h4><p>Laying out a page.</p></div>
+      <div><h4><span class="ob-sr">Table: </span>Built in</h4><ul class="tidy"><li>Headers are tied to their cells</li><li>The sort is said as well as drawn</li><li>A narrow screen scrolls the table, not the page</li></ul><p class="scs"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow">1.4.10 Reflow</a><br><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard">2.1.1 Keyboard</a></p></div>
+    </div>
+    <details class="ob-more code"><summary>HTML<span class="ob-sr"> for table</span></summary><div data-code></div></details>
+  </article>
+</section>
+
+<section id="apps">
+  <h2 class="ob-section-title">In use</h2>
+  <p class="ob-read lede">A poster shouts once. A tool is open all day, so the volume comes down until something needs you.</p>
+  <p class="ob-read">These are pictures, made from the real parts. They are switched off with <code>inert</code>, so that the keyboard does not have to walk through forty buttons that do nothing.</p>
+
+  <figure class="scene" data-scene="chat">
+    <figcaption><h3 class="ob-title">A chat tool</h3><p>Black sidebar with sessions grouped by what they need: one needs you, two are working, four are quiet. The open session, Navigation, is flipped to white. Your words sit in a frame on the right, the agent&rsquo;s run down the left, and tool calls are in Courier. It ends with a question and one pink button, Merge it.</p></figcaption>
+    <div class="scene-set"></div>
+    <div class="scene-scroll"><div class="scene-in" inert></div></div>
+  </figure>
+  <figure class="scene" data-scene="phones">
+    <figcaption><h3 class="ob-title">On a phone</h3><p>One pane at a time. On the left, the session list with 48px rows. On the right, the conversation, with the answers in reach of a thumb.</p></figcaption>
+    <div class="scene-scroll"><div class="scene-in" inert></div></div>
+  </figure>
+  <figure class="scene" data-scene="board">
+    <figcaption><h3 class="ob-title">A canvas</h3><p>An area named Approach plan holds three notes joined by square-ended lines, leading to a black note: Dock at 16:40. The selected note has a pink frame with four handles. An agent&rsquo;s green pointer is working beside the last note.</p><p>Anything that can be dragged here must also be movable without dragging. <a href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements">2.5.7 Dragging Movements</a>.</p></figcaption>
+    <div class="scene-set"></div>
+    <div class="scene-scroll"><div class="scene-in" inert></div></div>
+  </figure>
+</section>
+
+<section id="tokens">
+  <h2 class="ob-section-title">Tokens</h2>
+  <p class="ob-read lede">Plain CSS custom properties. The same set as JSON, in the <a href="https://www.designtokens.org/tr/2025.10/">Design Tokens Community Group format</a>, for Figma and other token tools.</p>
+  <div class="line gap"><a class="ob-btn" href="tokens.css">tokens.css</a><a class="ob-btn" href="tokens.json" download>Download tokens.json</a></div>
+  <div class="finder"><label class="ob-label" for="find">Find a token</label><input class="ob-field" id="find" type="search" autocomplete="off" spellcheck="false" aria-describedby="found"><p class="ob-help" id="found" role="status"></p></div>
+  <div class="ob-scroll tablewrap tall" tabindex="0" role="region" aria-labelledby="cap-tokens"><table class="ob-table" id="token-table"><caption id="cap-tokens">All tokens</caption><thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">What it is for</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="checks">
+  <h2 class="ob-section-title">Checks</h2>
+  <p class="ob-read lede">This page can test itself. It looks at the page as it is now, so change the theme, the text size or the width of your window and run it again.</p>
+  <div class="line gap"><button class="ob-slab" type="button" id="run">Run the checks</button></div>
+  <p class="ob-system" id="run-out" role="status"></p>
+  <ul class="results" id="results"></ul>
+  <p class="ob-read">A script finds the faults a script can see. It cannot tell you whether a label makes sense, or whether the page is any good to use.</p>
+
+  <h3 class="ob-title">What has been tested</h3>
+  <div class="ob-scroll tablewrap" tabindex="0" role="region" aria-labelledby="cap-tested"><table class="ob-table "><caption id="cap-tested">Tests run on 31 December 2026</caption><thead><tr><th scope="col">Test</th><th scope="col">How</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Automated rules</th><td>axe-core 4.14.1 on 11 versions of the page: light, dark, phone, more contrast, 200% text, and with the menu, dialog, toast and form error open</td><td>No violations. It could not judge every piece of text, so the next row covers contrast</td></tr><tr><th scope="row">The page&rsquo;s own checks</th><td>The seven checks above, in 9 mixes of theme, contrast, text size and width, in Chromium and WebKit</td><td>All passed</td></tr><tr><th scope="row">Names and roles</th><td>Every readout and X-ray label compared with Chromium&rsquo;s own accessibility tree, with the menu and dialog closed and open</td><td>No differences</td></tr><tr><th scope="row">Keyboard</th><td>35 scripted steps through the parts, in Chromium and WebKit</td><td>All passed</td></tr><tr><th scope="row">Focus</th><td>Tab from top to bottom at 1440, 390 and 320px, in Chromium and WebKit</td><td>Always visible, never under the top bar</td></tr><tr><th scope="row">Small screens and large text</th><td>320px wide, 200% text, and both at once</td><td>No sideways scrolling of the page. Wide tables scroll in their own frame</td></tr><tr><th scope="row">Text spacing</th><td>The spacing from 1.4.12 forced on every element, at 390 and 1280px</td><td>Nothing cut off</td></tr><tr><th scope="row">Reduced motion</th><td>Count of running animations with the device setting on, and with the page&rsquo;s own switch</td><td>None running</td></tr><tr><th scope="row">Forced colors</th><td>Chromium&rsquo;s emulation, looked at by eye</td><td>Every mark and every chosen state could be told apart. Not yet run on Windows</td></tr><tr><th scope="row">Parts added later</th><td>14 scripted steps on parts put into the page after it loaded, in Chromium and WebKit, and a menu and tabs inside a React app</td><td>All passed</td></tr><tr><th scope="row">Agents new to it</th><td>Two coding agents, one after the other, were given only the package and asked for a settings page</td><td>No made-up names and no axe violations. The faults they reported in the guide and the styles were fixed</td></tr><tr><th scope="row">Tokens</th><td>tokens.json against the Design Tokens 2025.10 schema</td><td>Valid</td></tr></tbody></table></div>
+  <h3 class="ob-title">What has not</h3>
+  <ul class="tidy">
+    <li><b>People.</b> Nobody who relies on assistive tech has tested this yet. Nothing on this list matters more.</li>
+    <li><b>Screen readers.</b> The readouts show what Chromium&rsquo;s accessibility tree holds. NVDA, JAWS, VoiceOver and TalkBack each say it their own way, and none of them has been run on it.</li>
+    <li><b>Firefox and Windows.</b> Everything above ran on a Mac, in Chromium and WebKit, with no real phone.</li>
+    <li><b>Outside review.</b> We aim at WCAG 2.2 AA. No one else has audited it, so we do not claim to conform.</li>
+    <li><b>Canvas.</b> A board has no text version yet. An app that uses one needs a list view beside it.</li>
+    <li><b>Right to left.</b> Not designed yet. The bar that bleeds left will have to learn to bleed right.</li>
+  </ul>
+</section>
+
+<section id="start">
+  <h2 class="ob-section-title">Get started</h2>
+  <p class="ob-read lede">One line brings the styles, the fonts and the keyboard behavior. No build step and no dependencies.</p>
+  <div class="codebox"><pre class="ob-code" id="one-line" tabindex="0" role="region" aria-label="The one line to include"><code>&lt;script src="https://cdn.jsdelivr.net/gh/erikaflowers/orbital-brutalism@1/orbital.js"&gt;&lt;/script&gt;</code></pre></div>
+  <p class="ob-read">Then set the theme and name the ground. <code>auto</code> follows the device, and <code>data-ob</code> also works on one element, for a black band in a white page.</p>
+  <div class="codebox"><pre class="ob-code" tabindex="0" role="region" aria-label="Markup for the page"><code>&lt;html lang="en" data-ob="auto"&gt;
+&lt;body class="ob"&gt;
+  &lt;a class="ob-skip" href="#main"&gt;Skip to the content&lt;/a&gt;</code></pre></div>
+  <h3 class="ob-title">With a bundler</h3>
+  <div class="codebox"><pre class="ob-code" tabindex="0" role="region" aria-label="Install and import"><code>npm install github:erikaflowers/orbital-brutalism#semver:^1.0.0
+
+import 'orbital-brutalism'</code></pre></div>
+  <p class="ob-read">There are adapters for <a href="adapters/tailwind.css">Tailwind CSS 4</a> and <a href="adapters/shadcn.css">shadcn/ui</a>.</p>
+
+  <h3 class="ob-title">With an agent</h3>
+  <p class="ob-read">Most interfaces will be typed by an agent now, and an agent will happily invent a class name or round a corner. So the system comes with its own instructions, and a way to check the result. Paste this into any agent:</p>
+  <div class="codebox"><pre class="ob-code" tabindex="0" role="region" aria-label="Prompt for an agent"><code>Use the Orbital Brutalism design system. Read https://erikaflowers.github.io/orbital-brutalism/llms.txt first.</code></pre></div>
+  <p class="ob-read">Or tell every agent in a project at once. This adds a short note to its AGENTS.md or CLAUDE.md:</p>
+  <div class="codebox"><pre class="ob-code" tabindex="0" role="region" aria-label="Command to set up a project"><code>npx github:erikaflowers/orbital-brutalism init</code></pre></div>
+  <p class="ob-read">And this reads the code, and finds names that do not exist, rounded corners, soft shadows, removed focus rings and stray colors:</p>
+  <div class="codebox"><pre class="ob-code" tabindex="0" role="region" aria-label="Command to check code"><code>npx github:erikaflowers/orbital-brutalism check src</code></pre></div>
+  <div class="ob-scroll tablewrap" tabindex="0" role="region" aria-labelledby="cap-agent"><table class="ob-table"><caption id="cap-agent">What an agent gets</caption><thead><tr><th scope="col">File</th><th scope="col">What is in it</th></tr></thead><tbody><tr><th scope="row"><a href="skills/orbital-brutalism/SKILL.md">The guide</a></th><td>How to include it, the rules, every class, and when to read the rest. Also a skill, and a Claude Code plugin</td></tr><tr><th scope="row"><a href="skills/orbital-brutalism/references/parts.md">Parts</a></th><td>Markup, keys and accessibility for the twelve parts above, made from this page</td></tr><tr><th scope="row"><a href="skills/orbital-brutalism/references/patterns.md">Patterns</a></th><td>Posters, lists, chat, canvas, React and Tailwind</td></tr><tr><th scope="row"><a href="skills/orbital-brutalism/assets/poster.html">A poster</a> and <a href="skills/orbital-brutalism/assets/app.html">an app</a></th><td>Two whole pages to start from</td></tr></tbody></table></div>
+
+  <h3 class="ob-title">What you can count on</h3>
+  <ul class="tidy">
+    <li>Within version 1, no class, token, attribute or file is renamed or removed.</li>
+    <li>Pin a full version, such as <code>@1.0.0</code>, and nothing changes at all.</li>
+    <li>It sets nothing on bare elements, so it can sit in a page that already has styles.</li>
+    <li>It is under the MIT license, and the fonts are under the SIL Open Font License.</li>
+  </ul>
+  <h3 class="ob-title">Changes</h3>
+  <dl class="prefs">
+    <div><dt>1.0.0</dt><dd>December 2026. One include, an npm package, a guide and a check for agents, an automatic theme, and parts that keep working when a framework adds them later.</dd></div>
+    <div><dt>0.2</dt><dd>December 2026. More contrast, forced colors, a motion switch, type in rem, keyboard behavior, tokens.json, and the fixes listed under Accessibility.</dd></div>
+    <div><dt>0.1</dt><dd>December 2026. Tokens, parts and fonts, taken from the Zero Vector site, with a new layer for apps.</dd></div>
+  </dl>
+</section>
+</div>
+</div>
+<div class="closing" data-ob="light"><div class="wrap"><p>Take from all that is around you and make of it something more.</p></div></div>
+</main>
+
+<footer class="foot-band" data-ob="dark"><div class="wrap">
+  <p>Orbital Brutalism is the design system of <a href="https://zerovector.design">Zero Vector</a>. The code is on <a href="https://github.com/erikaflowers/orbital-brutalism">GitHub</a>, under the MIT license.</p>
+  <p class="ob-system">Fonts: Figtree, Inter, Courier Prime and JetBrains Mono, under the SIL Open Font License.</p>
+  <p><a href="#top">Back to the top</a></p>
+</div></footer>
+<div class="ob-toasts" role="status" aria-label="Messages"></div>
+<div id="xray-layer" aria-hidden="true"></div>
+</body>
+</html>

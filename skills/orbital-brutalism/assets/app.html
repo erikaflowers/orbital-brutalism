@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- An app to start from: a list that shows state, a conversation, and one thing waiting on the person.
+     Replace every word. Keep the structure, the classes and the aria- attributes. -->
+<html lang="en" data-ob="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation, Bridge</title>
+<script src="https://cdn.jsdelivr.net/gh/erikaflowers/orbital-brutalism@1/orbital.js"></script>
+<style>
+  body { margin: 0; }
+  .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+  .side { padding: 16px 0; }
+  .side > :is(h2, p) { margin: 24px 12px 6px; font-size: var(--ob-text-sm); }
+  .side > .name { margin-top: 0; }
+  .pane { display: flex; flex-direction: column; border-left: 1px solid var(--ob-edge); min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--ob-edge); }
+  .head h1 { padding: 12px 20px; background: var(--ob-ink); color: var(--ob-on-ink); } /* the title block sits flush in the corner */
+  .head .tools { display: flex; align-items: center; gap: 8px; padding: 6px 12px; }
+  .talk { flex: 1; padding: 24px 20px; }
+  .answers { display: flex; flex-wrap: wrap; gap: 8px; }
+  .foot { padding: 0 20px 20px; }
+  @media (max-width: 760px) { .shell { grid-template-columns: 1fr; } .side { display: none; } .pane { border: 0; } } /* one pane at a time: give the list its own screen */
+</style>
+</head>
+<body class="ob">
+<a class="ob-skip" href="#main">Skip to the conversation</a>
+<div class="shell">
+
+  <nav class="side" data-ob="dark" aria-label="Sessions">
+    <p class="ob-title name">Bridge</p>
+    <h2 class="ob-title">Needs you</h2>
+    <a class="ob-row" href="#navigation" aria-current="page">
+      <span class="grow"><b>Navigation</b><small>Do you want me to merge it?</small></span>
+      <i class="ob-state is-you" role="img" aria-label="Needs you"></i>
+    </a>
+    <h2 class="ob-title">Working</h2>
+    <a class="ob-row" href="#engineering">
+      <span class="grow"><b>Engineering</b><small>Rebuilding the index</small></span>
+      <i class="ob-state is-working" role="img" aria-label="Working"></i>
+    </a>
+    <h2 class="ob-title">Quiet</h2>
+    <a class="ob-row is-read" href="#cargo">
+      <span class="grow"><b>Cargo</b><small>Manifest is up to date</small></span>
+      <i class="ob-state is-done" role="img" aria-label="Done"></i>
+    </a>
+    <a class="ob-row is-read" href="#sensors">
+      <span class="grow"><b>Sensors</b><small>Build failed at 13:51</small></span>
+      <i class="ob-state is-stop" role="img" aria-label="Error"></i>
+    </a>
+  </nav>
+
+  <main class="pane" id="main">
+    <div class="head">
+      <h1 class="ob-title is-screen">Navigation</h1>
+      <div class="tools">
+        <span class="ob-chip is-loud is-you">Needs you</span>
+        <div class="ob-pop">
+          <button class="ob-btn is-tight" type="button" data-ob-menu aria-haspopup="menu" aria-expanded="false" aria-controls="actions">Session actions</button>
+          <div class="ob-menu" role="menu" aria-label="Session actions" id="actions" hidden>
+            <button type="button" role="menuitem">Rename</button>
+            <button type="button" role="menuitem">Copy link</button>
+            <button type="button" role="menuitem" class="is-stop" data-ob-dialog="ask">Close session</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="talk ob-chat">
+      <div class="ob-said is-you"><h2 class="ob-sr">You said</h2><p>Check the new heading, then tell me if we can dock on time.</p></div>
+      <div>
+        <div class="ob-tool"><i class="ob-state is-done" role="img" aria-label="Done"></i><span class="grow">Read plot-0412.json and 5 more</span><span>14:02</span></div>
+        <div class="ob-tool"><i class="ob-state is-stop" role="img" aria-label="Error"></i><span class="grow">npm test: 2 failed, 38 passed</span><span>14:03</span></div>
+      </div>
+      <div class="ob-said"><h2 class="ob-sr">Navigation said</h2><p>The heading holds. The two failures are old, and this branch fixes both. We dock at 16:40. Do you want me to merge it?</p></div>
+      <div class="answers">
+        <button class="ob-btn is-you" type="button">Merge it</button>
+        <button class="ob-btn" type="button">Show the diff</button>
+      </div>
+    </div>
+
+    <div class="foot">
+      <form class="ob-composer">
+        <label class="ob-sr" for="reply">Reply to Navigation</label>
+        <textarea id="reply" placeholder="Reply to Navigation"></textarea>
+        <div><span class="ob-meta">Return sends</span><button class="ob-btn is-primary">Send</button></div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<dialog class="ob-dialog" id="ask" aria-labelledby="ask-title" aria-describedby="ask-text">
+  <div class="ob-dialog-head"><h2 class="ob-title" id="ask-title">Close this session?</h2></div>
+  <p class="ob-dialog-body" id="ask-text">The agent is still working. Closing stops it, and the last four minutes are lost.</p>
+  <div class="ob-dialog-foot">
+    <button class="ob-btn" type="button" data-ob-close autofocus>Keep it open</button>
+    <button class="ob-btn is-stop" type="button" data-ob-close="close">Close session</button>
+  </div>
+</dialog>
+<div class="ob-toasts" role="status" aria-label="Messages"></div>
+</body>
+</html>

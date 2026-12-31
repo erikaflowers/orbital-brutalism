@@ -1,0 +1,28 @@
+{
+  "name": "orbital-brutalism",
+  "version": "1.0.0",
+  "description": "A design system in black, white and three neons, with accessibility built in. Made to be used by people and by coding agents.",
+  "license": "MIT",
+  "author": "Allison Flowers",
+  "homepage": "https://erikaflowers.github.io/orbital-brutalism/",
+  "repository": { "type": "git", "url": "git+https://github.com/erikaflowers/orbital-brutalism.git" },
+  "bugs": "https://github.com/erikaflowers/orbital-brutalism/issues",
+  "keywords": ["design-system", "css", "accessibility", "wcag", "design-tokens", "brutalism", "agents", "agent-skills", "claude-code"],
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "node": "./index.node.js", "default": "./index.js" },
+    "./css": "./orbital.css",
+    "./js": "./orbital.js",
+    "./tokens": "./tokens.json",
+    "./*": "./*"
+  },
+  "bin": { "orbital-brutalism": "cli.mjs" },
+  "sideEffects": ["*.css", "./orbital.js", "./index.js"],
+  "files": ["orbital.css", "orbital.js", "index.js", "index.node.js", "index.d.ts", "tokens.css", "tokens.json", "components.css", "fonts", "adapters", "skills", "cli.mjs", "DESIGN.md", "CHANGELOG.md"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs --check && node cli.mjs check index.html adapters skills README.md DESIGN.md",
+    "start": "python3 -m http.server 5203"
+  }
+}

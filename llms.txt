@@ -1,0 +1,23 @@
+# Orbital Brutalism 1.0.0
+
+> A design system in black, white and three neons, with accessibility built in. Made to be used by people and by coding agents. MIT.
+
+Building UI with it? Read the guide first. It is short, and it says when to open the others.
+
+- [Guide for agents](https://erikaflowers.github.io/orbital-brutalism/skills/orbital-brutalism/SKILL.md): how to include it, the rules, every class, how to check your work
+- [Parts](https://erikaflowers.github.io/orbital-brutalism/skills/orbital-brutalism/references/parts.md): copyable markup, keys and accessibility for each part
+- [Patterns](https://erikaflowers.github.io/orbital-brutalism/skills/orbital-brutalism/references/patterns.md): lists, chat, canvas, posters, React, Tailwind
+- [Design](https://erikaflowers.github.io/orbital-brutalism/skills/orbital-brutalism/references/design.md): the reasoning, for when the guide does not cover it
+
+## Include it
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/erikaflowers/orbital-brutalism@1/orbital.js"></script>
+```
+
+## Files
+
+- [orbital.css](https://erikaflowers.github.io/orbital-brutalism/orbital.css): everything visual. Fonts are beside it in fonts/
+- [orbital.js](https://erikaflowers.github.io/orbital-brutalism/orbital.js): keys and focus
+- [tokens.json](https://erikaflowers.github.io/orbital-brutalism/tokens.json): Design Tokens format
+- [Source](https://github.com/erikaflowers/orbital-brutalism)

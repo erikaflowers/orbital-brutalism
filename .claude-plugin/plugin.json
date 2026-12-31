@@ -1,0 +1,10 @@
+{
+  "name": "orbital-brutalism",
+  "version": "1.0.0",
+  "description": "Teaches Claude to build UI with the Orbital Brutalism design system, and to check its own work.",
+  "author": { "name": "Allison Flowers" },
+  "homepage": "https://erikaflowers.github.io/orbital-brutalism/",
+  "repository": "https://github.com/erikaflowers/orbital-brutalism",
+  "license": "MIT",
+  "keywords": ["design-system", "css", "accessibility"]
+}
