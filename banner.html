@@ -1,0 +1,222 @@
+<!doctype html>
+<!-- The banner: one wide picture of the system, made of its real parts. Resize the window and it follows.
+     To change the shape, edit the ratio below, or try one in the address: ?ratio=3/1, ?ratio=4/1, ?ratio=fill -->
+<html lang="en" data-ob="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orbital Brutalism, the banner</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="orbital.css">
+<style>
+  /* ── Fiddle here ── */
+  :root {
+    --ratio: 21 / 9;      /* the shape of the banner */
+    --title: 60%;         /* how much of the top the title takes. The parts get the rest */
+    --strip: 36%;         /* how much of the height the colors take */
+    --least: 660px;       /* never shorter than this, so the parts keep their size */
+  }
+
+  /* ── The frame ── */
+  body { margin: 0; min-height: 100vh; display: grid; align-items: center; }
+  .frame { container: banner / size; width: 100%; aspect-ratio: var(--ratio); min-height: var(--least); overflow: hidden; }
+  .is-fill .frame { aspect-ratio: auto; height: 100vh; min-height: 0; }
+  .banner { height: 100%; display: grid; grid-template: minmax(0, 1fr) var(--strip) / var(--title) minmax(0, 1fr); }
+
+  /* ── The title stands on the colors ── */
+  .poster { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 2cqw 0 0 2cqw; background: var(--ob-black); }
+  .stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .poster > :not(.stars) { position: relative; }
+  .poster h1 { margin: 0 0 -.055em -.045em; font-family: var(--ob-font-display); font-weight: 700; font-size: min(11.2cqw, 27cqh); line-height: .8; letter-spacing: -.05em; text-transform: uppercase; color: var(--ob-white); }
+  .poster h1 span { display: block; color: var(--ob-green); }
+  .intro { display: flex; justify-content: space-between; gap: 32px; padding-right: 2.4cqw; }
+  .intro p { margin: 0; }
+  .say { max-width: 21em; font-family: var(--ob-font-display); font-weight: 700; font-size: clamp(1.125rem, 1.45cqw, 2.5rem); line-height: 1.25; letter-spacing: var(--ob-track-ui); color: var(--ob-white); }
+  .facts { flex: none; text-align: right; font-size: clamp(.8125rem, .85cqw, 1.5rem); line-height: 1.45; }
+
+  /* ── The five signals ── */
+  .strip { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1.15fr 1.1fr 1fr 1.15fr 1.75fr; min-height: 0; margin: 0; padding: 0; list-style: none; }
+  .strip > li { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 0; padding: 1.1cqw 1.2cqw 1cqw; color: var(--ob-black); }
+  .you { background: var(--ob-pink); } .go { background: var(--ob-green); } .system { background: var(--ob-orange); } .stop { background: var(--ob-red); } .beside { background: var(--ob-blue); }
+  .strip h2 { margin: 0; font-family: var(--ob-font-display); font-weight: 700; font-size: 3.7cqw; line-height: .9; letter-spacing: -.045em; }
+  .strip p { min-height: 2.5em; margin: .5em 0 0; font-family: var(--ob-font-display); font-weight: 700; font-size: clamp(.875rem, .95cqw, 1.625rem); line-height: 1.25; }
+  .strip .big { align-self: flex-end; width: 5.4cqw; height: 5.4cqw; }
+  /* The system's own marks, at the size of a sign. */
+  .big { display: block; background: var(--ob-black); }
+  .you .big { scale: .8; rotate: 45deg; }
+  .go .big { clip-path: polygon(0 0, 50% 0, 50% 50%, 100% 50%, 100% 100%, 0 100%); animation: turn 6.4s steps(1) infinite; } /* the block in orbit, seen as the gap it leaves */
+  @keyframes turn {
+    25% { clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 50%, 50% 100%, 0 100%); }
+    50% { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% 50%, 0 50%); }
+    75% { clip-path: polygon(50% 0, 100% 0, 100% 100%, 0 100%, 0 50%, 50% 50%); }
+  }
+  .system .big { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .stop .big { clip-path: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%); }
+  .beside .big { clip-path: polygon(0 0, 58% 0, 58% 42%, 100% 42%, 100% 100%, 42% 100%, 42% 58%, 0 58%); }
+
+  .strip > .ship { background: var(--ob-white); color: var(--ob-black); }
+  .ship h2 { font-size: 3.3cqw; text-wrap: balance; }
+  .ship .ob-code { padding: .9em 1em; font-size: clamp(.75rem, .85cqw, 1.375rem); line-height: 1.5; white-space: normal; word-break: keep-all; overflow-wrap: break-word; }
+  .ship .ob-code code { font: inherit; }
+  .ship .ob-code b { color: var(--ob-green); font-weight: 400; }
+
+  /* ── The parts ── */
+  .parts { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .parts > * { position: absolute; }
+  .window { left: 5%; top: 7%; width: min(62%, 500px); border: 2px solid var(--ob-frame); box-shadow: var(--ob-shadow-lift); }
+  .half { display: flex; flex-direction: column; }
+  .half + .half { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); }
+  .half .head { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: var(--ob-ink); }
+  .half .head h2 { flex: 1; color: var(--ob-on-ink); }
+  .half .head .ob-mode { border-color: var(--ob-on-ink); }
+  .talk { gap: 11px; padding: 14px; }
+  .talk p { margin: 0; }
+  .half .ob-composer { margin: 0 14px 14px; } .half .ob-composer textarea { min-height: 40px; }
+  .menu { right: 5%; top: 7%; }
+  .menu .ob-menu { min-width: 0; width: 200px; }
+  .menu .ob-picked { inset: -9px; }
+  .ask { right: 5%; top: 41%; width: 252px; }
+  .ask .ob-dialog-head { padding: 11px 16px 0; } .ask .ob-dialog-body { margin: 0; padding: 2px 16px 11px; } .ask .ob-dialog-foot { padding: 9px 16px; }
+  .dials { right: 5%; bottom: 6%; width: 252px; padding: 10px 16px 14px; }
+  .dials > * + * { margin-top: 10px; }
+  .dials .ob-choice { display: flex; min-height: 24px; }
+  .dials .top { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: var(--ob-text-sm); font-weight: 600; color: var(--ob-ink); }
+  .heard { left: 9%; bottom: 6%; width: min(50%, 390px); padding: 11px 14px; border: 2px solid var(--ob-white); box-shadow: 0 0 0 2px var(--ob-black), 6px 6px 0 2px var(--ob-pink); }
+  .heard h2 { margin: 0 0 4px; font-size: var(--ob-text-sm); }
+  .heard p { margin: 0; font-size: var(--ob-text-sm); line-height: 1.45; }
+
+  /* ── The shapes ── */
+  /* A very large window: the parts grow with it. */
+  @container banner (min-width: 2300px) { .parts > * { zoom: 1.25; } }
+  @container banner (min-width: 2900px) { .parts > * { zoom: 1.6; } }
+  @container banner (min-width: 3700px) { .parts > * { zoom: 2; } }
+
+  /* A laptop: fewer parts, at their full size. */
+  @container banner (max-width: 1700px) {
+    .menu, .talk .ob-tool, .half .ob-composer { display: none; }
+    .window { width: 66%; } .talk { padding-bottom: 60px; }
+    .ask { top: 24%; } .dials { width: 210px; } .heard { left: 4%; width: 288px; }
+  }
+  @container banner (max-width: 1360px) { .dials { display: none; } }
+  @container banner (max-width: 1700px) and (min-height: 850px) { .talk .ob-tool { display: flex; } .half .ob-composer { display: block; } .talk { padding-bottom: 14px; } }
+
+  /* A strip, 3 to 1 or wider, such as a profile header: the title and the colors, side by side. */
+  @container banner (min-aspect-ratio: 29/10) {
+    .banner { grid-template: minmax(0, 1fr) / 50% minmax(0, 1fr); }
+    .parts, .strip > .ship, .strip p { display: none; }
+    .strip { grid-column: 2; grid-template-columns: repeat(5, 1fr); }
+    .strip h2 { font-size: 2.35cqw; } .strip .big { width: 5cqw; height: 5cqw; } .strip > li { padding: 1.4cqw 1cqw 1.2cqw; }
+    .poster h1 { font-size: min(9.2cqw, 36cqh); }
+    .say { font-size: 1.45cqw; } .facts { font-size: 1cqw; }
+  }
+
+  /* A tablet or a phone: everything stacks, and the page takes the height it needs. */
+  @media (max-width: 1099px) {
+    .frame, .is-fill .frame { container-type: inline-size; aspect-ratio: auto; height: auto; min-height: 0; }
+    .banner { display: block; }
+    .poster { gap: 12vw; padding: 24px 0 0 20px; }
+    .poster h1 { font-size: 17.8cqw; }
+    .intro { padding-right: 20px; }
+    .parts { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: start; padding: 36px 28px 40px; }
+    .parts > * { position: relative; inset: auto; width: auto; }
+    .window { grid-row: span 3; } .dials { display: block; } .talk { padding-bottom: 14px; } .half .ob-composer { display: block; }
+    .heard { grid-column: 1 / -1; }
+    .strip { grid-template-columns: repeat(6, 1fr); }
+    .strip > li { grid-column: span 2; gap: 40px; padding: 18px; } .strip > :nth-child(4), .strip > :nth-child(5) { grid-column: span 3; } .strip > .ship { grid-column: 1 / -1; gap: 16px; } .strip > .ship h2 { font-size: clamp(2rem, 7cqw, 4rem); }
+    .strip h2 { font-size: clamp(2.25rem, 7cqw, 4rem); } .strip .big { width: 80px; height: 80px; }
+  }
+  @media (max-width: 640px) {
+    .stars { display: none; }
+    .intro { display: block; } .facts { margin-top: 16px !important; text-align: left; }
+    .parts { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 18px 34px; } .window { grid-row: auto; }
+    .strip { grid-template-columns: repeat(2, 1fr); } .strip > li:nth-child(n) { grid-column: span 1; gap: 28px; padding: 14px; } .strip > li:first-child, .strip > .ship:nth-child(n) { grid-column: 1 / -1; }
+    .strip .big { width: 56px; height: 56px; }
+  }
+</style>
+<script src="orbital.js" defer></script>
+</head>
+<body class="ob">
+<main class="frame"><div class="banner">
+
+  <div class="poster">
+    <svg class="stars" id="stars" aria-hidden="true"></svg>
+    <div class="intro">
+      <p class="say">A design system for people and their agents. Loud on a poster, quiet in a tool.</p>
+      <p class="facts ob-system is-go">Built to WCAG 2.2 AA<br>Dependencies: none<br>Corners: none<br>License: MIT</p>
+    </div>
+    <h1>Orbital <span>Brutalism</span></h1>
+  </div>
+
+  <div class="parts ob-canvas" data-ob="light">
+    <div class="window" id="window">
+      <section class="half" data-ob="light" aria-labelledby="nav-name">
+        <div class="head"><i class="ob-state is-working" role="img" aria-label="Working"></i><h2 class="ob-title" id="nav-name">Navigation</h2><span class="ob-mode is-plan">Plan</span></div>
+        <div class="ob-chat talk">
+          <div class="ob-said is-you"><p>Dock at berth four, and mind the tide.</p></div>
+          <div class="ob-said"><p>Done. The approach now waits for slack water, and the call has its new name.</p></div>
+          <pre class="ob-diff" tabindex="0" role="region" aria-label="The change"><span class="del">approach(berth)</span><span class="add">dock(berth, { after: slackWater })</span></pre>
+          <div class="ob-tool"><i class="ob-state is-done" aria-hidden="true"></i><span class="grow">Ran the tests: 40 passed</span><span>3s</span></div>
+        </div>
+        <div class="ob-composer"><label class="ob-sr" for="reply">Reply to Navigation</label><textarea id="reply" rows="1" placeholder="Reply to Navigation"></textarea><div><span class="ob-meta">Light and dark, same parts</span><button class="ob-btn is-primary" type="button">Send</button></div></div>
+      </section>
+    </div>
+
+    <div class="menu"><div class="ob-menu" role="group" aria-label="Session actions">
+      <button type="button">Rename <span class="ob-meta">R</span></button>
+      <button type="button" class="is-hover">Move to project <span class="ob-meta">M</span></button>
+      <button type="button">Copy link <span class="ob-meta">C</span></button>
+      <button type="button" class="is-stop">Close session</button>
+    </div><span class="ob-picked" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+
+    <div class="ask ob-dialog" role="group" aria-labelledby="ask-title">
+      <div class="ob-dialog-head"><h2 class="ob-title" id="ask-title">Dock now?</h2></div>
+      <p class="ob-dialog-body">Slack water in four minutes.</p>
+      <div class="ob-dialog-foot"><button class="ob-btn" type="button">Wait</button><button class="ob-btn is-you" type="button">Approve</button></div>
+    </div>
+
+    <div class="dials ob-card is-up">
+      <label class="ob-choice"><input type="checkbox" class="ob-check" checked> Follow my contrast</label>
+      <label class="ob-choice"><input type="checkbox" role="switch" class="ob-switch" checked> Hold still</label>
+      <div><p class="top"><span id="ctx">Context used</span><b aria-hidden="true">58%</b></p>
+      <div class="ob-meter" role="meter" aria-labelledby="ctx" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="58 percent"><i style="width:58%"></i></div></div>
+    </div>
+
+    <div class="heard" data-ob="dark">
+      <h2 class="ob-title">What a screen reader hears</h2>
+      <p class="ob-system is-go">Approve, button<br>Hold still, switch, on<br>Context used, meter, 58 percent</p>
+    </div>
+  </div>
+
+  <ul class="strip">
+    <li class="you"><i class="big" aria-hidden="true"></i><div><h2>You</h2><p>Your turn, your place, your answer.</p></div></li>
+    <li class="go"><i class="big" aria-hidden="true"></i><div><h2>Go</h2><p>Working, on, done well.</p></div></li>
+    <li class="system"><i class="big" aria-hidden="true"></i><div><h2>System</h2><p>The machine has something to say.</p></div></li>
+    <li class="stop"><i class="big" aria-hidden="true"></i><div><h2>Stop</h2><p>It failed, or it cannot be undone.</p></div></li>
+    <li class="beside"><i class="big" aria-hidden="true"></i><div><h2>Beside</h2><p>A side question. A helper at work.</p></div></li>
+    <li class="ship" data-ob="light"><h2>One line brings it all</h2><pre class="ob-code" tabindex="0" role="region" aria-label="The one line to include"><code>&lt;script src="https://cdn.jsdelivr.net/gh/<wbr>erikaflowers/<b>orbital-brutalism@1/<wbr>orbital.js</b>"&gt;&lt;/script&gt;</code></pre></li>
+  </ul>
+
+</div></main>
+<script>
+  // The shape, from the address: ?ratio=4/1 or ?ratio=fill
+  const ratio = new URLSearchParams(location.search).get('ratio') || '';
+  if (ratio === 'fill') document.documentElement.classList.add('is-fill');
+  else if (/^\d+(\.\d+)?\/\d+(\.\d+)?$/.test(ratio)) { document.documentElement.style.setProperty('--ratio', ratio); document.documentElement.style.setProperty('--least', '0px'); }
+
+  // The dark half of the window is the same window in the other theme, so it is hidden from screen readers and the keyboard.
+  const light = document.querySelector('.half'), dark = light.cloneNode(true);
+  dark.dataset.ob = 'dark'; dark.inert = true; dark.ariaHidden = 'true'; dark.removeAttribute('aria-labelledby');
+  dark.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  dark.querySelectorAll('[for]').forEach(e => e.removeAttribute('for'));
+  light.after(dark);
+
+  // The same stars every time.
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  document.getElementById('stars').innerHTML = Array.from({ length: 230 }, () => {
+    const x = rnd() * 100, y = rnd() * 100, s = rnd() < .8 ? 2 : 4, c = rnd();
+    return y > 44 && x < 95 || y < 33 && (x < 65 || x > 70) ? '' : `<rect x="${x.toFixed(2)}%" y="${y.toFixed(2)}%" width="${s}" height="${s}" fill="var(--ob-${c < .1 ? 'pink' : c < .2 ? 'green' : 'white'})"/>`;
+  }).join('');
+</script>
+</body>
+</html>
